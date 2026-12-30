@@ -1,0 +1,2490 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#e13b3f" />
+  <title>مؤسسة مشاركة الخير — دار رعاية أيتام ذوي الإعاقة | مدينة نصر</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Cairo', 'system-ui', '-apple-system', 'sans-serif'] },
+          colors: {
+            brandRed: { 50: '#fef2f2', 100: '#fee2e2', 500: '#e13b3f', 600: '#c92a2e', 700: '#a81f23' },
+            brandBlue: { 50: '#eff6ff', 100: '#dbeafe', 600: '#2b5d9f', 700: '#1e4b87', 800: '#173a6b' },
+            brandGreen: { 50: '#ecfdf5', 100: '#d1fae5', 600: '#16794c', 700: '#115e3b' },
+            surface: '#f4f7fb',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: #f4f7fb;
+      color: #182436;
+      padding-bottom: 76px;
+    }
+    @media (min-width: 1024px) { body { padding-bottom: 24px; } }
+    .top-pill.active {
+      background-color: #1e4b87;
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(30, 75, 135, 0.22);
+    }
+    .bottom-nav-btn.active {
+      color: #e13b3f;
+    }
+    .bottom-nav-btn.active .bnav-dot {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .subtab-pill.active {
+      background-color: #e13b3f;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(225, 59, 63, 0.24);
+    }
+    .profile-tab.active {
+      color: #1e4b87;
+      border-bottom: 2.5px solid #e13b3f;
+      font-weight: 800;
+    }
+    .step-pill.active {
+      background-color: #1e4b87;
+      color: #ffffff;
+      border-color: #1e4b87;
+    }
+    .amt-btn.active {
+      background-color: #e13b3f;
+      color: #ffffff;
+      border-color: #e13b3f;
+    }
+    .bento-card {
+      background: #ffffff;
+      border: 1px solid rgba(203, 213, 225, 0.7);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+    }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: #eef2f7; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 999px; }
+    @media print {
+      body * { visibility: hidden; }
+      #printArea, #printArea * { visibility: visible; }
+      #printArea { position: fixed; inset: 0; background: white; padding: 24px; z-index: 9999; }
+    }
+  </style>
+</head>
+<body class="min-h-screen overflow-x-hidden">
+
+  <!-- Top Official Crimson Contact Strip (Matches Brand Identity) -->
+  <div class="bg-brandRed-500 text-white text-[11px] sm:text-xs">
+    <div class="max-w-7xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-3 sm:gap-5 font-semibold">
+        <span class="inline-flex items-center gap-1.5 font-mono">
+          <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+          01044100013
+        </span>
+        <span class="hidden sm:inline-flex items-center gap-1.5 font-mono">
+          <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+          info@mosharaktelkher.com
+        </span>
+      </div>
+      <div class="flex items-center gap-2 text-[11px] text-white/95 font-semibold">
+        <span>إشهار وزارة التضامن رقم 998</span>
+        <span class="hidden md:inline">•</span>
+        <span class="hidden md:inline">الزيارة: السبت–الخميس (11 ص – 8 م)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modern Floating Glass Header (No Dark Sidebar!) -->
+  <header class="sticky top-0 z-40 bg-white/92 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <!-- Brand Logo (Mosharakt El Kher Circular Hands Emblem) -->
+      <div id="brandHomeBtn" class="flex items-center gap-3 cursor-pointer shrink-0">
+        <div class="w-11 h-11 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center shadow-xs">
+          <svg viewBox="0 0 44 44" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="شعار مؤسسة مشاركة الخير">
+            <circle cx="22" cy="22" r="18" stroke="#2b5d9f" stroke-width="3.2" stroke-dasharray="28 14" stroke-linecap="round"/>
+            <circle cx="22" cy="22" r="18" stroke="#e13b3f" stroke-width="3.2" stroke-dasharray="22 92" stroke-dashoffset="-32" stroke-linecap="round"/>
+            <circle cx="22" cy="22" r="18" stroke="#16794c" stroke-width="3.2" stroke-dasharray="20 94" stroke-dashoffset="-64" stroke-linecap="round"/>
+            <circle cx="22" cy="14.5" r="3" fill="#e13b3f"/>
+            <circle cx="15.5" cy="22" r="2.7" fill="#2b5d9f"/>
+            <circle cx="28.5" cy="22" r="2.7" fill="#16794c"/>
+            <path d="M16 28.5C18.2 26 25.8 26 28 28.5" stroke="#f59e0b" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M19 20.5L22 23.5L25 20.5" stroke="#e13b3f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-black text-base sm:text-lg leading-tight text-brandBlue-700">مؤسسة مشاركة الخير</h1>
+          <p class="text-[10px] sm:text-[11px] font-bold text-brandRed-500">للأيتام ذوي الإعاقة والأعمال الخيرية — مدينة نصر</p>
+        </div>
+      </div>
+
+      <!-- Desktop Horizontal Pill Navigation -->
+      <nav class="hidden lg:flex items-center gap-1 bg-slate-100/90 p-1.5 rounded-2xl border border-slate-200/70">
+        <button data-view="home" class="top-pill active px-3.5 py-2 rounded-xl text-xs font-bold text-slate-700 hover:text-brandBlue-700 transition">الرئيسية</button>
+        <button data-view="residents" class="top-pill px-3.5 py-2 rounded-xl text-xs font-bold text-slate-700 hover:text-brandBlue-700 transition flex items-center gap-1.5">
+          <span>سجل الأبناء</span>
+          <span id="navResCount" class="px-1.5 py-0.5 rounded-md bg-white/80 text-brandBlue-700 text-[10px] font-extrabold">0</span>
+        </button>
+        <button data-view="register" class="top-pill px-3.5 py-2 rounded-xl text-xs font-bold text-slate-700 hover:text-brandBlue-700 transition">تسجيل ابن</button>
+        <button data-view="donate" class="top-pill px-3.5 py-2 rounded-xl text-xs font-bold text-slate-700 hover:text-brandBlue-700 transition">كفالة وتبرع</button>
+        <button data-view="care" class="top-pill px-3.5 py-2 rounded-xl text-xs font-bold text-slate-700 hover:text-brandBlue-700 transition">التأهيل والرحلات</button>
+        <button data-view="database" class="top-pill px-3.5 py-2 rounded-xl text-xs font-bold text-slate-700 hover:text-brandBlue-700 transition">قاعدة البيانات</button>
+      </nav>
+
+      <!-- Header CTAs -->
+      <div class="flex items-center gap-2">
+        <button id="hdrDonateBtn" class="px-3.5 sm:px-4 py-2 rounded-xl bg-brandRed-500 hover:bg-brandRed-600 text-white text-xs font-extrabold shadow-sm transition flex items-center gap-1.5">
+          <i data-lucide="heart" class="w-4 h-4"></i>
+          <span>تبرع الآن</span>
+        </button>
+        <button id="hdrAddBtn" class="hidden sm:inline-flex px-3.5 py-2 rounded-xl bg-brandBlue-700 hover:bg-brandBlue-800 text-white text-xs font-bold transition items-center gap-1.5">
+          <i data-lucide="user-plus" class="w-4 h-4"></i>
+          <span>إضافة ابن</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl mx-auto px-4 py-5 sm:py-7 space-y-6">
+
+    <!-- ==================== VIEW 1: MODERN BENTO HOME ==================== -->
+    <section id="view-home" class="view-section space-y-6">
+      <!-- Bento Hero Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Main Identity & Mission Card -->
+        <div class="lg:col-span-7 bento-card rounded-3xl p-6 sm:p-8 relative overflow-hidden flex flex-col justify-between gap-5">
+          <div class="absolute -left-12 -top-12 w-44 h-44 rounded-full bg-brandGreen-100/70 blur-2xl pointer-events-none"></div>
+          <div class="absolute -bottom-14 left-12 w-44 h-44 rounded-full bg-brandBlue-100/60 blur-2xl pointer-events-none"></div>
+
+          <div class="relative z-10 space-y-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-full bg-brandGreen-50 border border-brandGreen-100 text-brandGreen-700 text-xs font-extrabold inline-flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-brandGreen-600"></span>
+                إشهار وزارة التضامن الاجتماعي رقم 998
+              </span>
+              <span class="px-3 py-1 rounded-full bg-brandBlue-50 text-brandBlue-700 text-xs font-bold">مدينة نصر — القاهرة</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-black text-slate-900 leading-snug">
+              دار رعاية أيتام ذوي الإعاقة<br/>
+              <span class="text-brandBlue-700">مؤسسة مشاركة الخير</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-2xl">
+              ترعى المؤسسة <strong>21 ولداً وبنتاً من الأيتام ذوي الإعاقة</strong> (أعمارهم من 5 إلى 25 سنة) إقامة كاملة تشمل التعليم، والتأهيل، والعلاج الطبيعي والتخاطب، والدعم النفسي والصحي في بيئة أسرية آمنة.
+            </p>
+          </div>
+
+          <div class="relative z-10 flex flex-wrap items-center gap-2.5 pt-1">
+            <button id="homeSponsorBtn" class="px-5 py-3 rounded-2xl bg-brandRed-500 hover:bg-brandRed-600 text-white text-xs sm:text-sm font-extrabold shadow-md transition flex items-center gap-2">
+              <i data-lucide="heart-handshake" class="w-4 h-4"></i>
+              كفالة ابن أو تبرع فوري
+            </button>
+            <button id="homeRegisterBtn" class="px-5 py-3 rounded-2xl bg-brandBlue-50 hover:bg-brandBlue-100 text-brandBlue-800 text-xs sm:text-sm font-extrabold transition flex items-center gap-2">
+              <i data-lucide="user-plus" class="w-4 h-4"></i>
+              تسجيل ملف ابن جديد
+            </button>
+          </div>
+
+          <div class="relative z-10 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+            <span class="inline-flex items-center gap-1.5 font-semibold text-brandGreen-700">
+              <i data-lucide="clock" class="w-4 h-4"></i>
+              مواعيد الزيارة: السبت للخميس (11 صباحاً – 8 مساءً) • الجمعة إجازة
+            </span>
+            <span class="font-mono font-bold text-brandRed-600">للتواصل: 01044100013</span>
+          </div>
+        </div>
+
+        <!-- Right 2x2 Bento KPIs -->
+        <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+          <div class="bento-card rounded-3xl p-5 flex flex-col justify-between bg-gradient-to-br from-white to-brandBlue-50/70">
+            <div class="w-10 h-10 rounded-2xl bg-brandBlue-700 text-white flex items-center justify-center shadow-xs">
+              <i data-lucide="users" class="w-5 h-5"></i>
+            </div>
+            <div class="mt-4">
+              <p class="text-xs font-bold text-slate-500">الأبناء المسجلون</p>
+              <p id="kpiTotal" class="text-3xl font-black text-brandBlue-800 mt-0.5">0</p>
+              <p class="text-[11px] text-brandBlue-600 font-semibold mt-0.5">من إجمالي سعة 21 بالدار</p>
+            </div>
+          </div>
+
+          <div class="bento-card rounded-3xl p-5 flex flex-col justify-between bg-gradient-to-br from-white to-brandRed-50/70">
+            <div class="w-10 h-10 rounded-2xl bg-brandRed-500 text-white flex items-center justify-center shadow-xs">
+              <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+            </div>
+            <div class="mt-4">
+              <p class="text-xs font-bold text-slate-500">أبناء مكفولون</p>
+              <p id="kpiSponsored" class="text-3xl font-black text-brandRed-600 mt-0.5">0</p>
+              <p id="kpiNeedSp" class="text-[11px] text-brandRed-600 font-semibold mt-0.5">0 بانتظار كفيل</p>
+            </div>
+          </div>
+
+          <div class="bento-card rounded-3xl p-5 flex flex-col justify-between bg-gradient-to-br from-white to-brandGreen-50/80">
+            <div class="w-10 h-10 rounded-2xl bg-brandGreen-600 text-white flex items-center justify-center shadow-xs">
+              <i data-lucide="coins" class="w-5 h-5"></i>
+            </div>
+            <div class="mt-4">
+              <p class="text-xs font-bold text-slate-500">إجمالي التبرعات</p>
+              <p id="kpiDonations" class="text-xl sm:text-2xl font-black text-brandGreen-700 mt-0.5">0 ج.م</p>
+              <p id="kpiDonCount" class="text-[11px] text-brandGreen-700 font-semibold mt-0.5">0 عملية موثقة</p>
+            </div>
+          </div>
+
+          <div class="bento-card rounded-3xl p-5 flex flex-col justify-between bg-gradient-to-br from-white to-amber-50/80">
+            <div class="w-10 h-10 rounded-2xl bg-amber-500 text-white flex items-center justify-center shadow-xs">
+              <i data-lucide="bus" class="w-5 h-5"></i>
+            </div>
+            <div class="mt-4">
+              <p class="text-xs font-bold text-slate-500">برامج التأهيل والرحلات</p>
+              <p id="kpiTrips" class="text-3xl font-black text-amber-700 mt-0.5">0</p>
+              <p id="kpiRehabSub" class="text-[11px] text-amber-700 font-semibold mt-0.5">0 برنامج تأهيلي</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Bento Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="bento-card rounded-3xl p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h3 class="font-extrabold text-sm text-slate-900">توزيع التبرعات حسب مجالات الرعاية</h3>
+              <p class="text-xs text-slate-500">الكفالات، التأهيل الطبي، الإعاشة، والرحلات</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-xl bg-brandRed-50 text-brandRed-600 text-[11px] font-bold">بالجنيه المصري</span>
+          </div>
+          <div class="relative h-60"><canvas id="donChart"></canvas></div>
+        </div>
+
+        <div class="bento-card rounded-3xl p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h3 class="font-extrabold text-sm text-slate-900">توزيع الأبناء حسب خطط التأهيل والرعاية</h3>
+              <p class="text-xs text-slate-500">التعليم الخاص، التخاطب، العلاج الطبيعي، والدعم النفسي</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-xl bg-brandBlue-50 text-brandBlue-700 text-[11px] font-bold">متابعة فردية</span>
+          </div>
+          <div class="relative h-60"><canvas id="rehabChart"></canvas></div>
+        </div>
+      </div>
+
+      <!-- Quick Spotlight Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="bento-card rounded-3xl overflow-hidden">
+          <div class="p-4 border-b border-slate-100 flex items-center justify-between">
+            <h3 class="font-extrabold text-sm text-slate-900">أبناء بانتظار الكفالة والدعم</h3>
+            <button id="homeToSponsorBtn" class="text-xs font-extrabold text-brandRed-500 hover:underline">عرض الكل</button>
+          </div>
+          <div id="homeSponsorList" class="divide-y divide-slate-100"></div>
+        </div>
+
+        <div class="bento-card rounded-3xl overflow-hidden">
+          <div class="p-4 border-b border-slate-100 flex items-center justify-between">
+            <h3 class="font-extrabold text-sm text-slate-900">الرحلات الترفيهية المجهزة القادمة</h3>
+            <button id="homeToTripsBtn" class="text-xs font-extrabold text-brandBlue-700 hover:underline">إدارة الرحلات</button>
+          </div>
+          <div id="homeTripsList" class="divide-y divide-slate-100"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: RESIDENTS DIRECTORY & RETRIEVAL ==================== -->
+    <section id="view-residents" class="view-section hidden space-y-5">
+      <div class="bento-card rounded-2xl p-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-2">
+          <button data-rtab="cards" class="rtab-btn subtab-pill active px-4 py-2 rounded-xl text-xs font-bold text-slate-600 flex items-center gap-1.5">
+            <i data-lucide="layout-grid" class="w-4 h-4"></i>
+            بطاقات الأبناء بالصور
+          </button>
+          <button data-rtab="table" class="rtab-btn subtab-pill px-4 py-2 rounded-xl text-xs font-bold text-slate-600 flex items-center gap-1.5">
+            <i data-lucide="table-2" class="w-4 h-4"></i>
+            الجدول الشامل
+          </button>
+          <button data-rtab="lookup" class="rtab-btn subtab-pill px-4 py-2 rounded-xl text-xs font-bold text-slate-600 flex items-center gap-1.5">
+            <i data-lucide="scan-search" class="w-4 h-4"></i>
+            استرجاع فوري بالكود / الرقم القومي
+          </button>
+        </div>
+        <span id="resCountBadge" class="px-3 py-1.5 rounded-xl bg-brandBlue-50 text-brandBlue-700 text-xs font-extrabold">0 سجل</span>
+      </div>
+
+      <div id="resFiltersBar" class="bento-card rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2"></i>
+          <input id="resSearch" type="text" placeholder="ابحث بالاسم، الكود، نوع الرعاية، أو الكفيل..." class="w-full pr-9 pl-3 py-2 rounded-xl border border-slate-200 text-xs focus:border-brandBlue-600 focus:outline-none" />
+        </div>
+        <select id="resFilterSponsor" class="px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white">
+          <option value="all">كل حالات الكفالة</option>
+          <option value="تم (مكفول بالكامل)">تم (مكفول بالكامل)</option>
+          <option value="جاري (قيد المراجعة)">جاري (قيد المراجعة)</option>
+          <option value="مكفول جزئياً">مكفول جزئياً</option>
+          <option value="يحتاج كفالة">يحتاج كفالة</option>
+        </select>
+        <select id="resFilterRehab" class="px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white">
+          <option value="all">كل برامج التأهيل</option>
+          <option value="تخاطب وتنمية مهارات">تخاطب وتنمية مهارات</option>
+          <option value="علاج طبيعي وحركي">علاج طبيعي وحركي</option>
+          <option value="تعليم خاص ودمج">تعليم خاص ودمج</option>
+          <option value="دعم نفسي وسلوكي">دعم نفسي وسلوكي</option>
+          <option value="تأهيل مهني وفني">تأهيل مهني وفني</option>
+        </select>
+        <select id="resFilterGender" class="px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white">
+          <option value="all">الجميع (أولاد وبنات)</option>
+          <option value="ذكر">الأولاد</option>
+          <option value="أنثى">البنات</option>
+        </select>
+      </div>
+
+      <div id="rpanel-cards" class="rpanel grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+
+      <div id="rpanel-table" class="rpanel hidden bento-card rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-right text-xs">
+            <thead class="bg-brandBlue-800 text-white">
+              <tr>
+                <th class="py-3.5 px-4">الابن / الابنة</th>
+                <th class="py-3.5 px-3">العمر والنوع</th>
+                <th class="py-3.5 px-3">نوع الرعاية / التأهيل</th>
+                <th class="py-3.5 px-3">حالة الكفالة</th>
+                <th class="py-3.5 px-3">الكفيل / المتقدم</th>
+                <th class="py-3.5 px-4 text-center">إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="resTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="rpanel-lookup" class="rpanel hidden space-y-4">
+        <div class="bento-card rounded-2xl p-6 max-w-2xl mx-auto text-center">
+          <h3 class="font-extrabold text-base text-brandBlue-800 mb-1">الاسترجاع الفوري لملف الابن</h3>
+          <p class="text-xs text-slate-500 mb-4">ابحث بكود الملف (مثل MK-101) أو الرقم القومي أو الاسم</p>
+          <div class="flex gap-2">
+            <input id="quickLookupInput" type="text" placeholder="أدخل الكود أو الاسم..." class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-mono focus:border-brandBlue-600 focus:outline-none" />
+            <button id="quickLookupClear" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold">مسح</button>
+          </div>
+        </div>
+        <div id="quickLookupResults" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: REGISTER / EDIT RESIDENT ==================== -->
+    <section id="view-register" class="view-section hidden">
+      <div class="bento-card rounded-3xl overflow-hidden max-w-4xl mx-auto">
+        <div class="bg-gradient-to-l from-brandBlue-800 to-brandBlue-600 text-white p-6 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span id="formTag" class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-bold mb-1">ملف جديد</span>
+            <h3 id="formTitle" class="text-xl font-black">تسجيل بيانات ابن / ابنة في مؤسسة مشاركة الخير</h3>
+            <p class="text-xs text-blue-100 mt-0.5">لا يشترط ملء جميع الخانات — يمكنك الحفظ بأي بيانات متاحة وتعديلها لاحقاً</p>
+          </div>
+        </div>
+
+        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200/80 flex flex-wrap gap-2">
+          <button type="button" data-fstep="1" class="step-pill active px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-bold">1. البيانات الشخصية والصورة</button>
+          <button type="button" data-fstep="2" class="step-pill px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-bold">2. التأهيل والحالة الصحية</button>
+          <button type="button" data-fstep="3" class="step-pill px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-bold">3. الكفالة والتعليم</button>
+          <button type="button" data-fstep="4" class="step-pill px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-bold">4. الملاحظات والهوايات</button>
+        </div>
+
+        <form id="residentForm" class="p-6 space-y-6">
+          <input type="hidden" id="editResId" value="" />
+
+          <!-- Step 1 -->
+          <div id="fstep-1" class="fpanel grid grid-cols-1 lg:grid-cols-4 gap-6">
+            <div class="lg:col-span-1 flex flex-col items-center justify-center p-5 rounded-2xl border-2 border-dashed border-brandBlue-200 bg-brandBlue-50/40 text-center">
+              <div class="w-28 h-28 rounded-full bg-white border-4 border-brandBlue-100 overflow-hidden flex items-center justify-center mb-3 shadow-inner">
+                <i data-lucide="camera" class="w-10 h-10 text-slate-300" id="photoIcon"></i>
+                <img id="photoPreview" src="" alt="صورة الابن" class="w-full h-full object-cover hidden" />
+              </div>
+              <p class="text-xs font-bold text-slate-800 mb-2">صورة الابن (اختياري)</p>
+              <label for="photoInput" class="cursor-pointer px-3.5 py-2 rounded-xl bg-brandBlue-700 text-white text-xs font-bold hover:bg-brandBlue-800 inline-flex items-center gap-1.5">
+                <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                رفع صورة
+              </label>
+              <input id="photoInput" type="file" accept="image/*" class="hidden" />
+              <button type="button" id="removePhotoBtn" class="hidden mt-2 text-[11px] font-bold text-brandRed-600 hover:underline">حذف الصورة</button>
+            </div>
+
+            <div class="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">الاسم بالكامل</label>
+                <input id="f_name" type="text" placeholder="مثال: كريم محمد عبد السلام" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-brandBlue-600 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">الرقم القومي / شهادة الميلاد</label>
+                <input id="f_nid" type="text" maxlength="14" placeholder="31204100102211" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-mono" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">العمر (من 5 إلى 25 سنة)</label>
+                <input id="f_age" type="number" min="1" max="30" placeholder="14" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-mono" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">النوع</label>
+                <select id="f_gender" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm">
+                  <option value="ذكر">ذكر</option>
+                  <option value="أنثى">أنثى</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">الغرفة / الجناح بالدار</label>
+                <input id="f_room" type="text" placeholder="جناح الأمل — غرفة 3" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div id="fstep-2" class="fpanel hidden grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">نوع الاحتياج / الإعاقة</label>
+              <select id="f_disability" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm">
+                <option value="إعاقة ذهنية بسيطة / متوسطة">إعاقة ذهنية بسيطة / متوسطة</option>
+                <option value="إعاقة حركية">إعاقة حركية</option>
+                <option value="طيف توحد">طيف توحد</option>
+                <option value="متلازمة داون">متلازمة داون</option>
+                <option value="صعوبات تعلم وتخاطب">صعوبات تعلم وتخاطب</option>
+                <option value="إعاقة سمعية / بصرية">إعاقة سمعية / بصرية</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">برنامج التأهيل الأساسي</label>
+              <select id="f_rehab" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm">
+                <option value="تخاطب وتنمية مهارات">تخاطب وتنمية مهارات</option>
+                <option value="علاج طبيعي وحركي">علاج طبيعي وحركي</option>
+                <option value="تعليم خاص ودمج">تعليم خاص ودمج</option>
+                <option value="دعم نفسي وسلوكي">دعم نفسي وسلوكي</option>
+                <option value="تأهيل مهني وفني">تأهيل مهني وفني</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">فصيلة الدم</label>
+              <select id="f_blood" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm">
+                <option value="O+">O+</option><option value="A+">A+</option><option value="B+">B+</option><option value="AB+">AB+</option><option value="O-">O-</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">الأخصائي / الطبيب المتابع</label>
+              <input id="f_doctor" type="text" placeholder="د. إيمان شريف — أخصائية تخاطب" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">المتابعة الطبية والأدوية المنتظمة</label>
+              <textarea id="f_medical" rows="2" placeholder="تفاصيل الجلسات الأسبوعية أو الأدوية أو الأجهزة التعويضية..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"></textarea>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div id="fstep-3" class="fpanel hidden grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">حالة الكفالة</label>
+              <select id="f_sponsorStatus" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm">
+                <option value="يحتاج كفالة">يحتاج كفالة</option>
+                <option value="جاري (قيد المراجعة)">جاري (قيد المراجعة)</option>
+                <option value="مكفول جزئياً">مكفول جزئياً</option>
+                <option value="تم (مكفول بالكامل)">تم (مكفول بالكامل)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">اسم الكفيل (إن وجد)</label>
+              <input id="f_sponsorName" type="text" placeholder="اسم الكفيل أو فاعل خير" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">الكفالة الشهرية المستهدفة (ج.م)</label>
+              <input id="f_monthlyNeed" type="number" min="0" value="2000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-mono" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">المستوى التعليمي / المدرسة</label>
+              <input id="f_school" type="text" placeholder="مدرسة التربية الفكرية / دمج بمدينة نصر" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div id="fstep-4" class="fpanel hidden grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">الهوايات والأنشطة المفضلة</label>
+              <input id="f_talents" type="text" placeholder="الرسم، الأشغال اليدوية، السباحة، الموسيقى..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">تاريخ الالتحاق بالدار</label>
+              <input id="f_joinDate" type="date" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">ملاحظات الأخصائي الاجتماعي والنفسي</label>
+              <textarea id="f_notes" rows="2" placeholder="أي ملاحظات تخص التطور النفسي والاجتماعي..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"></textarea>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex gap-2">
+              <button type="button" id="prevStepBtn" class="hidden px-4 py-2.5 rounded-xl border border-slate-200 text-slate-700 text-xs font-bold">السابق</button>
+              <button type="button" id="nextStepBtn" class="px-4 py-2.5 rounded-xl bg-brandBlue-50 text-brandBlue-700 text-xs font-bold">القسم التالي</button>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" id="resetFormBtn" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 text-xs font-bold">إفراغ</button>
+              <button type="submit" class="px-6 py-2.5 rounded-xl bg-brandRed-500 hover:bg-brandRed-600 text-white text-xs sm:text-sm font-extrabold shadow-md flex items-center gap-2">
+                <i data-lucide="save" class="w-4 h-4"></i>
+                <span id="saveBtnText">حفظ ملف الابن</span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: SPONSORSHIP & DONATIONS ==================== -->
+    <section id="view-donate" class="view-section hidden space-y-5">
+      <div class="bento-card rounded-2xl p-3 flex flex-wrap gap-2">
+        <button data-dtab="sponsor" class="dtab-btn subtab-pill active px-4 py-2 rounded-xl text-xs font-bold text-slate-600">كفالة ابن من الدار</button>
+        <button data-dtab="donors" class="dtab-btn subtab-pill px-4 py-2 rounded-xl text-xs font-bold text-slate-600 flex items-center gap-1.5">
+          <span>ملفات المتبرعين والكفلاء</span>
+          <span id="donorsCountBadge" class="px-1.5 py-0.5 rounded-full bg-brandBlue-700 text-white text-[10px] font-extrabold">0</span>
+        </button>
+        <button data-dtab="requests" class="dtab-btn subtab-pill px-4 py-2 rounded-xl text-xs font-bold text-slate-600 flex items-center gap-1.5">
+          <span>طلبات الكفالة ومراجعتها</span>
+          <span id="reqPendingBadge" class="px-1.5 py-0.5 rounded-full bg-brandRed-500 text-white text-[10px] font-extrabold">0</span>
+        </button>
+        <button data-dtab="quick" class="dtab-btn subtab-pill px-4 py-2 rounded-xl text-xs font-bold text-slate-600">تبرع سريع للمؤسسة</button>
+        <button data-dtab="ledger" class="dtab-btn subtab-pill px-4 py-2 rounded-xl text-xs font-bold text-slate-600">سجل التبرعات والإيصالات</button>
+      </div>
+
+      <div id="dpanel-sponsor" class="dpanel space-y-4">
+        <div class="bg-brandGreen-50 border border-brandGreen-100 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="font-black text-base text-brandGreen-700">شارك في كفالة أيتام ذوي الإعاقة</h3>
+            <p class="text-xs text-slate-600 mt-0.5">كفالتك تغطي الإقامة الكاملة، جلسات التأهيل والتخاطب، العلاج الطبيعي، والرعاية الطبية والترفيهية.</p>
+          </div>
+          <span id="sponsorWaitBadge" class="px-3.5 py-1.5 rounded-xl bg-brandRed-500 text-white text-xs font-extrabold">0 بانتظار الكفالة</span>
+        </div>
+        <div id="sponsorGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+      </div>
+
+      <div id="dpanel-quick" class="dpanel hidden">
+        <div class="bento-card rounded-3xl p-6 sm:p-8 max-w-2xl mx-auto space-y-5">
+          <div class="text-center space-y-1">
+            <span class="px-3 py-1 rounded-full bg-brandRed-50 text-brandRed-600 text-xs font-extrabold">إشهار وزارة التضامن رقم 998</span>
+            <h3 class="text-xl font-black text-brandBlue-800">التبرع السريع لمؤسسة مشاركة الخير</h3>
+            <p class="text-xs text-slate-500">للاستفسار أو التحصيل: <strong class="font-mono text-brandRed-600">01044100013</strong></p>
+          </div>
+          <form id="donateForm" class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-2">اختر مبلغ التبرع (ج.م)</label>
+              <div class="grid grid-cols-3 sm:grid-cols-5 gap-2 mb-2.5">
+                <button type="button" data-amt="250" class="amt-btn py-2.5 rounded-xl border border-slate-200 text-xs font-extrabold">250 ج.م</button>
+                <button type="button" data-amt="500" class="amt-btn active py-2.5 rounded-xl border border-slate-200 text-xs font-extrabold">500 ج.م</button>
+                <button type="button" data-amt="1000" class="amt-btn py-2.5 rounded-xl border border-slate-200 text-xs font-extrabold">1,000 ج.م</button>
+                <button type="button" data-amt="2000" class="amt-btn py-2.5 rounded-xl border border-slate-200 text-xs font-extrabold">2,000 ج.م</button>
+                <button type="button" data-amt="5000" class="amt-btn py-2.5 rounded-xl border border-slate-200 text-xs font-extrabold">5,000 ج.م</button>
+              </div>
+              <input id="d_amount" type="number" min="10" value="500" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-mono font-bold" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">مسار التبرع</label>
+                <select id="d_program" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm">
+                  <option value="كفالة أيتام ذوي الإعاقة">كفالة أيتام ذوي الإعاقة</option>
+                  <option value="جلسات علاج طبيعي وتخاطب">جلسات علاج طبيعي وتخاطب</option>
+                  <option value="أدوية ورعاية صحية وأجهزة تعويضية">أدوية ورعاية صحية وأجهزة تعويضية</option>
+                  <option value="إطعام وإعاشة يومية للدار">إطعام وإعاشة يومية للدار</option>
+                  <option value="صندوق الرحلات والترفيه المجهز">صندوق الرحلات والترفيه المجهز</option>
+                  <option value="صدقة جارية وأعمال خيرية عامة">صدقة جارية وأعمال خيرية عامة</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">وسيلة التبرع</label>
+                <select id="d_method" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm">
+                  <option value="إنستا باي (InstaPay)">إنستا باي (InstaPay)</option>
+                  <option value="فودافون كاش (01044100013)">فودافون كاش (01044100013)</option>
+                  <option value="تحويل بنكي">تحويل بنكي</option>
+                  <option value="مندوب تحصيل">مندوب تحصيل</option>
+                  <option value="زيارة مقر الدار بمدينة نصر">زيارة مقر الدار بمدينة نصر</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">اسم المتبرع</label>
+                <input id="d_name" type="text" placeholder="فاعل خير" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">رقم الموبايل</label>
+                <input id="d_phone" type="tel" placeholder="010..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-mono" />
+              </div>
+            </div>
+            <button type="submit" class="w-full py-3.5 rounded-2xl bg-brandRed-500 hover:bg-brandRed-600 text-white font-extrabold text-sm shadow-md">تأكيد التبرع وإصدار الإيصال</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Full Donors & Sponsors Profiles Directory -->
+      <div id="dpanel-donors" class="dpanel hidden space-y-4">
+        <div class="bento-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2.5 flex-1">
+            <div class="relative flex-1 min-w-[210px]">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2"></i>
+              <input id="donorSearch" type="text" placeholder="ابحث بالاسم، الكود، الرقم القومي، الموبايل، اسم الطفل، أو المنطقة..." class="w-full pr-9 pl-3 py-2 rounded-xl border border-slate-200 text-xs focus:border-brandBlue-600 focus:outline-none" />
+            </div>
+            <select id="donorFilterRole" class="px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white">
+              <option value="all">كل الصفات</option>
+              <option value="كفيل دائم">كفيل دائم</option>
+              <option value="متقدم لكفالة">متقدم لكفالة</option>
+              <option value="متبرع دوري">متبرع دوري</option>
+              <option value="متبرع عام">متبرع عام</option>
+              <option value="مجموعة / جهة داعمة">مجموعة / جهة داعمة</option>
+            </select>
+            <select id="donorFilterStatus" class="px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white">
+              <option value="all">كل الحالات</option>
+              <option value="نشط / منتظم">نشط / منتظم</option>
+              <option value="جاري المراجعة">جاري المراجعة</option>
+              <option value="متابعة دورية">متابعة دورية</option>
+              <option value="موقوف مؤقتاً">موقوف مؤقتاً</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="flex rounded-xl bg-slate-100 p-1">
+              <button type="button" id="donorViewCardsBtn" class="px-2.5 py-1 rounded-lg bg-white text-brandBlue-800 shadow-xs text-[11px] font-bold">بطاقات</button>
+              <button type="button" id="donorViewTableBtn" class="px-2.5 py-1 rounded-lg text-slate-600 text-[11px] font-bold">جدول</button>
+            </div>
+            <button type="button" id="openAddDonorBtn" class="px-4 py-2 rounded-xl bg-brandRed-500 hover:bg-brandRed-600 text-white text-xs font-extrabold shadow-sm">+ إضافة متبرع / كفيل</button>
+          </div>
+        </div>
+
+        <div id="donorCardsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+
+        <div id="donorTableWrap" class="hidden bento-card rounded-2xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-right text-xs">
+              <thead class="bg-brandBlue-800 text-white">
+                <tr>
+                  <th class="py-3.5 px-3">المتبرع / الكفيل</th>
+                  <th class="py-3.5 px-3">التواصل والمنطقة</th>
+                  <th class="py-3.5 px-3">الصفة والحالة</th>
+                  <th class="py-3.5 px-3">الطفل المكفول / المرتبط</th>
+                  <th class="py-3.5 px-3">الالتزام والوسيلة</th>
+                  <th class="py-3.5 px-3 text-center">إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="donorTableBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sponsorship Requests & Review Panel -->
+      <div id="dpanel-requests" class="dpanel hidden space-y-4">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bento-card rounded-2xl p-3.5 text-center">
+            <p class="text-[11px] font-bold text-slate-500">إجمالي الطلبات</p>
+            <p id="reqStatTotal" class="text-2xl font-black text-brandBlue-800 mt-0.5">0</p>
+          </div>
+          <div class="bento-card rounded-2xl p-3.5 text-center bg-amber-50/60">
+            <p class="text-[11px] font-bold text-amber-700">جاري المراجعة / الدراسة</p>
+            <p id="reqStatReview" class="text-2xl font-black text-amber-700 mt-0.5">0</p>
+          </div>
+          <div class="bento-card rounded-2xl p-3.5 text-center bg-brandGreen-50/70">
+            <p class="text-[11px] font-bold text-brandGreen-700">تمت الموافقة والتفعيل</p>
+            <p id="reqStatApproved" class="text-2xl font-black text-brandGreen-700 mt-0.5">0</p>
+          </div>
+          <div class="bento-card rounded-2xl p-3.5 text-center bg-purple-50/70">
+            <p class="text-[11px] font-bold text-purple-700">بانتظار أوراق / معتذر</p>
+            <p id="reqStatOther" class="text-2xl font-black text-purple-700 mt-0.5">0</p>
+          </div>
+        </div>
+
+        <div class="bento-card rounded-2xl p-4 flex flex-wrap items-center gap-3">
+          <div class="relative flex-1 min-w-[220px]">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2"></i>
+            <input id="reqSearch" type="text" placeholder="ابحث باسم المتقدم، اسم الطفل، رقم الموبايل، أو كود الطلب..." class="w-full pr-9 pl-3 py-2 rounded-xl border border-slate-200 text-xs focus:border-brandBlue-600 focus:outline-none" />
+          </div>
+          <select id="reqFilterStatus" class="px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white">
+            <option value="all">كل حالات مراجعة الطلبات</option>
+            <option value="جاري المراجعة">جاري المراجعة</option>
+            <option value="تحت الدراسة والزيارة">تحت الدراسة والزيارة</option>
+            <option value="بانتظار استكمال الأوراق">بانتظار استكمال الأوراق</option>
+            <option value="تمت الموافقة والتفعيل">تمت الموافقة والتفعيل</option>
+            <option value="مرفوض / معتذر">مرفوض / معتذر</option>
+          </select>
+          <button id="openNewReqBtn" class="px-4 py-2 rounded-xl bg-brandRed-500 hover:bg-brandRed-600 text-white text-xs font-extrabold shadow-sm">+ تسجيل طلب كفالة</button>
+        </div>
+
+        <div class="bento-card rounded-2xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-right text-xs">
+              <thead class="bg-brandBlue-800 text-white">
+                <tr>
+                  <th class="py-3.5 px-3">الكود والتاريخ</th>
+                  <th class="py-3.5 px-3">المتقدم للكفالة وبياناته</th>
+                  <th class="py-3.5 px-3">الطفل المطلوب كفالته</th>
+                  <th class="py-3.5 px-3">نوع الكفالة والمبلغ</th>
+                  <th class="py-3.5 px-3">حالة مراجعة الطلب</th>
+                  <th class="py-3.5 px-3">ملاحظات وإجراء</th>
+                </tr>
+              </thead>
+              <tbody id="reqTableBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Donors & Receipts Ledger Panel -->
+      <div id="dpanel-ledger" class="dpanel hidden space-y-4">
+        <div class="bento-card rounded-2xl p-4 flex flex-wrap items-center gap-3">
+          <div class="relative flex-1 min-w-[220px]">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2"></i>
+            <input id="ledgerSearch" type="text" placeholder="ابحث باسم المتبرع، الموبايل، اسم الطفل، المسار، أو رقم الإيصال..." class="w-full pr-9 pl-3 py-2 rounded-xl border border-slate-200 text-xs focus:border-brandBlue-600 focus:outline-none" />
+          </div>
+          <select id="ledgerFilterStatus" class="px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white">
+            <option value="all">كل حالات التبرع</option>
+            <option value="تم التحصيل">تم التحصيل</option>
+            <option value="جاري التأكيد">جاري التأكيد</option>
+            <option value="قيد المراجعة">قيد المراجعة</option>
+          </select>
+          <span id="ledgerSum" class="px-3.5 py-2 rounded-xl bg-brandGreen-50 text-brandGreen-700 text-xs font-extrabold">0 ج.م</span>
+        </div>
+
+        <div class="bento-card rounded-2xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-right text-xs">
+              <thead class="bg-brandBlue-800 text-white">
+                <tr>
+                  <th class="py-3 px-3">الإيصال والتاريخ</th>
+                  <th class="py-3 px-3">بيانات المتبرع</th>
+                  <th class="py-3 px-3">الطفل المخصص / الوجهة</th>
+                  <th class="py-3 px-3">المسار والمبلغ</th>
+                  <th class="py-3 px-3">حالة التبرع</th>
+                  <th class="py-3 px-3 text-center">إيصال</th>
+                </tr>
+              </thead>
+              <tbody id="ledgerBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: REHAB PROGRAMS & TRIPS ==================== -->
+    <section id="view-care" class="view-section hidden space-y-5">
+      <div class="bento-card rounded-2xl p-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex gap-2">
+          <button data-ctab="rehab" class="ctab-btn subtab-pill active px-4 py-2 rounded-xl text-xs font-bold text-slate-600">برامج التأهيل والرعاية</button>
+          <button data-ctab="trips" class="ctab-btn subtab-pill px-4 py-2 rounded-xl text-xs font-bold text-slate-600">نظام الرحلات الترفيهية</button>
+        </div>
+        <div class="flex gap-2">
+          <button id="openAddProgBtn" class="px-3.5 py-2 rounded-xl bg-brandBlue-700 text-white text-xs font-bold">+ برنامج تأهيل</button>
+          <button id="openAddTripBtn" class="px-3.5 py-2 rounded-xl bg-brandGreen-600 text-white text-xs font-bold">+ رحلة جديدة</button>
+        </div>
+      </div>
+
+      <div id="cpanel-rehab" class="cpanel space-y-4">
+        <div id="rehabGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+        <div id="rehabMembersBox" class="hidden bento-card rounded-2xl p-5 space-y-3">
+          <div class="flex justify-between items-center">
+            <h4 id="rehabMembersTitle" class="font-extrabold text-sm text-brandBlue-800"></h4>
+            <button id="closeRehabMembers" class="text-xs font-bold text-slate-500">إغلاق</button>
+          </div>
+          <div id="rehabMembersList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+      </div>
+
+      <div id="cpanel-trips" class="cpanel hidden grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ==================== VIEW 6: DATABASE & BACKUP ==================== -->
+    <section id="view-database" class="view-section hidden space-y-5">
+      <div class="bg-gradient-to-l from-brandBlue-800 to-brandBlue-600 text-white rounded-3xl p-6 flex flex-wrap items-center justify-between gap-4 shadow-md">
+        <div>
+          <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-bold">IndexedDB + LocalStorage — حفظ دائم</span>
+          <h3 class="text-xl font-black mt-2">إدارة قاعدة بيانات مؤسسة مشاركة الخير</h3>
+          <p class="text-xs text-blue-100 mt-1">حفظ تلقائي لكل الملفات والصور والتبرعات والرحلات مع النسخ الاحتياطي والاسترجاع في أي وقت.</p>
+        </div>
+        <button id="dbBackupBtn" class="px-5 py-3 rounded-2xl bg-brandRed-500 hover:bg-brandRed-600 text-white text-xs font-extrabold shadow-md flex items-center gap-2">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          حفظ نسخة احتياطية الآن
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bento-card rounded-2xl p-4"><p class="text-xs text-slate-500 font-semibold">المحرك</p><p id="dbEngine" class="font-extrabold text-brandBlue-800 mt-1">IndexedDB</p></div>
+        <div class="bento-card rounded-2xl p-4"><p class="text-xs text-slate-500 font-semibold">السجلات</p><p id="dbCounts" class="font-extrabold text-slate-900 mt-1 text-sm">0</p></div>
+        <div class="bento-card rounded-2xl p-4"><p class="text-xs text-slate-500 font-semibold">الحجم</p><p id="dbSize" class="font-extrabold text-brandGreen-700 mt-1 font-mono">0 KB</p></div>
+        <div class="bento-card rounded-2xl p-4"><p class="text-xs text-slate-500 font-semibold">آخر نسخة</p><p id="dbLastBk" class="font-bold text-slate-700 mt-1 text-xs">لم تُحفظ بعد</p></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bento-card rounded-2xl p-5 space-y-3">
+          <h4 class="font-extrabold text-sm text-brandBlue-800">تصدير قاعدة البيانات</h4>
+          <div class="flex flex-wrap gap-2.5">
+            <button id="dbJsonBtn" class="px-4 py-2.5 rounded-xl bg-brandBlue-700 text-white text-xs font-bold">نسخة كاملة (JSON)</button>
+            <button id="dbCsvBtn" class="px-4 py-2.5 rounded-xl bg-brandGreen-600 text-white text-xs font-bold">ملف Excel (CSV)</button>
+          </div>
+        </div>
+        <div class="bento-card rounded-2xl p-5 space-y-3">
+          <h4 class="font-extrabold text-sm text-brandBlue-800">استرجاع نسخة محفوظة</h4>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <label for="dbRestoreFile" class="cursor-pointer px-4 py-2.5 rounded-xl bg-brandRed-500 text-white text-xs font-bold">اختيار ملف JSON</label>
+            <input id="dbRestoreFile" type="file" accept=".json" class="hidden" />
+            <button id="dbResetBtn" class="px-3.5 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">استعادة البيانات الافتراضية</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Native-App Style Mobile Bottom Navigation Bar -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 px-2 py-1.5 grid grid-cols-5 shadow-2xl">
+    <button data-view="home" class="bottom-nav-btn active flex flex-col items-center justify-center py-1 text-slate-500">
+      <i data-lucide="home" class="w-5 h-5"></i>
+      <span class="text-[10px] font-bold mt-0.5">الرئيسية</span>
+    </button>
+    <button data-view="residents" class="bottom-nav-btn flex flex-col items-center justify-center py-1 text-slate-500">
+      <i data-lucide="users" class="w-5 h-5"></i>
+      <span class="text-[10px] font-bold mt-0.5">الأبناء</span>
+    </button>
+    <button data-view="donate" class="bottom-nav-btn flex flex-col items-center justify-center py-1 text-slate-500">
+      <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+      <span class="text-[10px] font-bold mt-0.5">تبرع</span>
+    </button>
+    <button data-view="care" class="bottom-nav-btn flex flex-col items-center justify-center py-1 text-slate-500">
+      <i data-lucide="bus" class="w-5 h-5"></i>
+      <span class="text-[10px] font-bold mt-0.5">الرحلات</span>
+    </button>
+    <button data-view="database" class="bottom-nav-btn flex flex-col items-center justify-center py-1 text-slate-500">
+      <i data-lucide="database" class="w-5 h-5"></i>
+      <span class="text-[10px] font-bold mt-0.5">البيانات</span>
+    </button>
+  </nav>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- Profile Modal -->
+  <div id="profileModal" class="fixed inset-0 z-50 bg-black/55 hidden items-center justify-center p-3">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="bg-brandBlue-800 text-white p-5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div id="pmAvatar" class="w-14 h-14 rounded-2xl bg-white/15 border-2 border-white/40 overflow-hidden flex items-center justify-center text-lg font-black shrink-0"></div>
+          <div class="min-w-0">
+            <h3 id="pmName" class="font-extrabold text-base sm:text-lg truncate"></h3>
+            <p id="pmSub" class="text-xs text-blue-100 font-mono"></p>
+          </div>
+        </div>
+        <button id="closePmBtn" class="p-2 rounded-xl bg-white/10 hover:bg-white/20"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="flex border-b border-slate-200 px-4 bg-slate-50 overflow-x-auto">
+        <button data-ptab="info" class="profile-tab active px-4 py-3 text-xs text-slate-600 whitespace-nowrap">البيانات الشخصية</button>
+        <button data-ptab="rehab" class="profile-tab px-4 py-3 text-xs text-slate-600 whitespace-nowrap">التأهيل والصحة</button>
+        <button data-ptab="sponsor" class="profile-tab px-4 py-3 text-xs text-slate-600 whitespace-nowrap">الكفالة والتعليم</button>
+        <button data-ptab="card" class="profile-tab px-4 py-3 text-xs text-slate-600 whitespace-nowrap">بطاقة الابن</button>
+      </div>
+      <div id="pmBody" class="p-5 overflow-y-auto flex-1 custom-scroll"></div>
+      <div class="p-4 border-t border-slate-100 bg-slate-50 flex flex-wrap justify-between gap-2">
+        <div class="flex gap-2">
+          <button id="pmEditBtn" class="px-4 py-2 rounded-xl bg-brandBlue-700 text-white text-xs font-bold">تعديل</button>
+          <button id="pmSponsorBtn" class="px-4 py-2 rounded-xl bg-brandRed-500 text-white text-xs font-extrabold">كفالة الابن</button>
+        </div>
+        <button id="pmDeleteBtn" class="px-3.5 py-2 rounded-xl bg-rose-50 text-brandRed-600 text-xs font-bold">حذف</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sponsor Modal -->
+  <div id="sponsorModal" class="fixed inset-0 z-50 bg-black/55 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden">
+      <div class="bg-brandRed-500 text-white p-5 flex justify-between items-center">
+        <div><h4 class="font-black text-base">كفالة ابن — مؤسسة مشاركة الخير</h4><p id="spChildLabel" class="text-xs text-red-100"></p></div>
+        <button id="closeSpBtn" class="p-1.5 rounded-lg hover:bg-white/15"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="sponsorForm" class="p-5 space-y-2.5 text-xs max-h-[76vh] overflow-y-auto custom-scroll">
+        <input type="hidden" id="sp_id" value="" />
+        <div id="spChildSelectWrap" class="hidden">
+          <label class="block font-bold mb-1">اختر الطفل المطلوب كفالته</label>
+          <select id="sp_child_select" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm"></select>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div><label class="block font-bold mb-1">اسم المتقدم / الكفيل بالكامل</label><input id="sp_name" type="text" placeholder="مثال: أ. محمد محمود" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" /></div>
+          <div><label class="block font-bold mb-1">الرقم القومي</label><input id="sp_nid" type="text" maxlength="14" placeholder="2850410010..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-mono" /></div>
+          <div><label class="block font-bold mb-1">رقم الموبايل</label><input id="sp_phone" type="tel" placeholder="010..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-mono" /></div>
+          <div><label class="block font-bold mb-1">الوظيفة</label><input id="sp_job" type="text" placeholder="مثال: مهندس / طبيب / محاسب" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" /></div>
+          <div><label class="block font-bold mb-1">جهة العمل</label><input id="sp_workplace" type="text" placeholder="اسم الشركة أو الجهة" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" /></div>
+          <div><label class="block font-bold mb-1">المحافظة / المنطقة</label><input id="sp_city" type="text" placeholder="مدينة نصر — القاهرة" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" /></div>
+        </div>
+        <div><label class="block font-bold mb-1">العنوان التفصيلي</label><input id="sp_address" type="text" placeholder="الشارع، رقم العمارة، الدور..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" /></div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div><label class="block font-bold mb-1">نوع الكفالة</label><select id="sp_type" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white"><option value="كفالة شهرية شاملة">كفالة شهرية شاملة</option><option value="كفالة جلسات تأهيل">كفالة جلسات تأهيل</option><option value="كفالة علاج وأدوية">كفالة علاج وأدوية</option><option value="كفالة تعليمية ودمج">كفالة تعليمية ودمج</option></select></div>
+          <div><label class="block font-bold mb-1">المبلغ الشهري (ج.م)</label><input id="sp_amt" type="number" min="100" value="2000" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-mono font-bold" /></div>
+        </div>
+        <div>
+          <label class="block font-bold mb-1">حالة تسجيل الطلب</label>
+          <select id="sp_status" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold">
+            <option value="جاري المراجعة">تسجيل كطلب كفالة جديد (جاري المراجعة)</option>
+            <option value="تحت الدراسة والزيارة">تحت الدراسة والزيارة الميدانية</option>
+            <option value="تمت الموافقة والتفعيل">تفعيل الكفالة فوراً (تمت الموافقة وإصدار الشهادة)</option>
+          </select>
+        </div>
+        <div><label class="block font-bold mb-1">ملاحظات المتقدم أو لجنة المراجعة (اختياري)</label><input id="sp_notes" type="text" placeholder="مثال: يفضل التواصل مساءً أو زيارة الدار يوم السبت..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" /></div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-brandRed-500 hover:bg-brandRed-600 text-white font-extrabold text-sm">حفظ الطلب والملف الكامل للمتقدم</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Receipt / Certificate Modal -->
+  <div id="receiptModal" class="fixed inset-0 z-50 bg-black/60 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden">
+      <div class="p-4 bg-brandBlue-800 text-white flex justify-between items-center">
+        <span id="rcHeader" class="text-sm font-extrabold">إيصال رسمي — مؤسسة مشاركة الخير</span>
+        <button id="closeRcBtn" class="p-1.5 rounded-lg hover:bg-white/15"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="printArea" class="p-6 bg-slate-50">
+        <div id="rcBody" class="border-2 border-brandBlue-600 rounded-2xl p-5 bg-white text-center space-y-3"></div>
+      </div>
+      <div class="p-4 bg-white border-t border-slate-100 flex justify-end">
+        <button id="printRcBtn" class="px-5 py-2.5 rounded-xl bg-brandBlue-700 text-white text-xs font-bold flex items-center gap-1.5"><i data-lucide="printer" class="w-4 h-4"></i>طباعة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Program Modal -->
+  <div id="progModal" class="fixed inset-0 z-50 bg-black/55 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden">
+      <div class="bg-brandBlue-700 text-white p-5 flex justify-between items-center">
+        <h4 class="font-extrabold text-sm">إضافة برنامج تأهيل / رعاية جديد</h4>
+        <button id="closeProgBtn" class="p-1.5"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="progForm" class="p-5 space-y-3 text-xs">
+        <input id="p_name" type="text" placeholder="اسم البرنامج (مثال: جلسات تعديل سلوك)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+        <input id="p_spec" type="text" placeholder="الأخصائي المسؤول" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+        <input id="p_sched" type="text" placeholder="المواعيد (مثال: الأحد والثلاثاء 12 ظهراً)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+        <textarea id="p_desc" rows="2" placeholder="وصف أهداف البرنامج..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"></textarea>
+        <button type="submit" class="w-full py-3 rounded-xl bg-brandBlue-700 text-white font-extrabold text-sm">حفظ البرنامج</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Trip Modal -->
+  <div id="tripModal" class="fixed inset-0 z-50 bg-black/55 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden">
+      <div class="bg-brandGreen-600 text-white p-5 flex justify-between items-center">
+        <h4 class="font-extrabold text-sm">إضافة رحلة ترفيهية مجهزة</h4>
+        <button id="closeTripBtn" class="p-1.5"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="tripForm" class="p-5 space-y-3 text-xs">
+        <input id="t_title" type="text" placeholder="اسم الرحلة (مثال: رحلة الحديقة الدولية)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+        <div class="grid grid-cols-2 gap-2.5">
+          <input id="t_dest" type="text" placeholder="الوجهة" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          <input id="t_date" type="date" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          <input id="t_sup" type="text" placeholder="المشرف" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          <input id="t_cost" type="number" min="0" value="5500" placeholder="التكلفة" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-mono" />
+        </div>
+        <input id="t_sponsor" type="text" placeholder="راعي الرحلة (متبرع أو صندوق الدار)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+        <button type="submit" class="w-full py-3 rounded-xl bg-brandGreen-600 text-white font-extrabold text-sm">حفظ الرحلة</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Trip Participants Modal -->
+  <div id="tpModal" class="fixed inset-0 z-50 bg-black/55 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md max-h-[82vh] flex flex-col overflow-hidden">
+      <div class="bg-brandGreen-600 text-white p-5 flex justify-between items-center">
+        <div><h4 class="font-extrabold text-sm">الأبناء المشاركون في الرحلة</h4><p id="tpTitle" class="text-xs text-emerald-100"></p></div>
+        <button id="closeTpBtn" class="p-1.5"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="tpList" class="p-4 overflow-y-auto flex-1 space-y-2 custom-scroll"></div>
+      <div class="p-4 border-t border-slate-100 flex justify-end">
+        <button id="saveTpBtn" class="px-5 py-2.5 rounded-xl bg-brandGreen-600 text-white text-xs font-bold">حفظ المشاركين</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Donor / Sponsor Full Profile Modal -->
+  <div id="donorProfileModal" class="fixed inset-0 z-50 bg-black/55 hidden items-center justify-center p-3">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="bg-gradient-to-l from-brandBlue-800 to-brandBlue-600 text-white p-5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div id="dpmAvatar" class="w-14 h-14 rounded-2xl bg-white/15 border-2 border-white/40 overflow-hidden flex items-center justify-center text-lg font-black shrink-0"></div>
+          <div class="min-w-0">
+            <h3 id="dpmName" class="font-extrabold text-base sm:text-lg truncate"></h3>
+            <p id="dpmSub" class="text-xs text-blue-100 font-mono"></p>
+          </div>
+        </div>
+        <button id="closeDpmBtn" class="p-2 rounded-xl bg-white/10 hover:bg-white/20"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="flex border-b border-slate-200 px-4 bg-slate-50 overflow-x-auto">
+        <button data-dptab="info" class="dprofile-tab active px-4 py-3 text-xs font-bold text-slate-600 whitespace-nowrap border-b-2 border-brandRed-500 text-brandRed-600">البيانات الشخصية والتواصل</button>
+        <button data-dptab="sponsorship" class="dprofile-tab px-4 py-3 text-xs font-bold text-slate-600 whitespace-nowrap border-b-2 border-transparent">الكفالة والطفل المرتبط</button>
+        <button data-dptab="history" class="dprofile-tab px-4 py-3 text-xs font-bold text-slate-600 whitespace-nowrap border-b-2 border-transparent">سجل التبرعات والإيصالات</button>
+      </div>
+      <div id="dpmBody" class="p-5 overflow-y-auto flex-1 custom-scroll"></div>
+      <div class="p-4 border-t border-slate-100 bg-slate-50 flex flex-wrap justify-between gap-2">
+        <button id="dpmEditBtn" class="px-4 py-2 rounded-xl bg-brandBlue-700 text-white text-xs font-bold">تعديل البيانات</button>
+        <button id="dpmDeleteBtn" class="px-3.5 py-2 rounded-xl bg-rose-50 text-brandRed-600 text-xs font-bold">حذف الملف</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Donor / Sponsor Modal -->
+  <div id="donorFormModal" class="fixed inset-0 z-50 bg-black/55 hidden items-center justify-center p-3">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="bg-brandBlue-800 text-white p-5 flex items-center justify-between">
+        <div>
+          <h4 id="donorFormTitle" class="font-black text-base">إضافة ملف متبرع / كفيل جديد</h4>
+          <p class="text-[11px] text-blue-100">جميع الخانات اختيارية — يمكنك الحفظ بأي بيانات متاحة وتعديلها لاحقاً</p>
+        </div>
+        <button id="closeDonorFormBtn" class="p-1.5 rounded-lg hover:bg-white/15"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="donorFullForm" class="p-5 overflow-y-auto flex-1 space-y-4 text-xs custom-scroll">
+        <input type="hidden" id="df_id" value="" />
+        <div class="flex flex-wrap items-center gap-4 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70">
+          <div class="w-16 h-16 rounded-2xl bg-white border-2 border-brandBlue-100 overflow-hidden flex items-center justify-center shrink-0">
+            <i data-lucide="user" class="w-7 h-7 text-slate-300" id="dfPhotoIcon"></i>
+            <img id="dfPhotoPreview" src="" alt="صورة المتبرع" class="w-full h-full object-cover hidden" />
+          </div>
+          <div class="space-y-1.5">
+            <p class="font-bold text-slate-700">صورة المتبرع / الكفيل (اختياري)</p>
+            <div class="flex items-center gap-2">
+              <label for="dfPhotoInput" class="cursor-pointer px-3 py-1.5 rounded-xl bg-brandBlue-700 text-white text-[11px] font-bold">رفع صورة</label>
+              <input id="dfPhotoInput" type="file" accept="image/*" class="hidden" />
+              <button type="button" id="dfRemovePhotoBtn" class="hidden text-[11px] font-bold text-brandRed-600 hover:underline">حذف الصورة</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="sm:col-span-2">
+            <label class="block font-bold text-slate-700 mb-1">الاسم بالكامل</label>
+            <input id="df_name" type="text" placeholder="مثال: م. أحمد عبد الرحمن" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">الصفة</label>
+            <select id="df_role" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-sm">
+              <option value="كفيل دائم">كفيل دائم</option>
+              <option value="متقدم لكفالة">متقدم لكفالة</option>
+              <option value="متبرع دوري">متبرع دوري</option>
+              <option value="متبرع عام">متبرع عام</option>
+              <option value="مجموعة / جهة داعمة">مجموعة / جهة داعمة</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">حالة الملف</label>
+            <select id="df_status" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-sm">
+              <option value="نشط / منتظم">نشط / منتظم</option>
+              <option value="جاري المراجعة">جاري المراجعة</option>
+              <option value="متابعة دورية">متابعة دورية</option>
+              <option value="موقوف مؤقتاً">موقوف مؤقتاً</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">رقم الموبايل الأساسي</label>
+            <input id="df_phone" type="tel" placeholder="010..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-mono" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">رقم الواتساب / موبايل بديل</label>
+            <input id="df_whatsapp" type="tel" placeholder="010..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-mono" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">الرقم القومي (اختياري)</label>
+            <input id="df_nid" type="text" maxlength="14" placeholder="2850410010..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-mono" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">البريد الإلكتروني</label>
+            <input id="df_email" type="email" placeholder="name@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-mono" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">الوظيفة</label>
+            <input id="df_job" type="text" placeholder="مثال: مهندس مدني / طبيبة أطفال" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">جهة العمل / الشركة</label>
+            <input id="df_workplace" type="text" placeholder="مثال: مستشفى دار الفؤاد / شركة أوراسكوم" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">المحافظة / المنطقة</label>
+            <input id="df_city" type="text" placeholder="مدينة نصر — القاهرة" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">الحالة الاجتماعية / صلة القرابة (اختياري)</label>
+            <input id="df_social" type="text" placeholder="مثال: متزوج / متطوع بالدار" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block font-bold text-slate-700 mb-1">العنوان التفصيلي (للتحصيل أو الزيارات)</label>
+            <input id="df_address" type="text" placeholder="الشارع، رقم العمارة، علامة مميزة..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">الطفل المكفول / المطلوب كفالته</label>
+            <select id="df_child" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-sm"></select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">قيمة الالتزام / الكفالة الشهرية (ج.م)</label>
+            <input id="df_monthly" type="number" min="0" placeholder="2000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-mono font-bold" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">وسيلة التحويل المفضلة</label>
+            <select id="df_method" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-sm">
+              <option value="إنستا باي (InstaPay)">إنستا باي (InstaPay)</option>
+              <option value="فودافون كاش (01044100013)">فودافون كاش (01044100013)</option>
+              <option value="تحويل بنكي">تحويل بنكي</option>
+              <option value="مندوب تحصيل">مندوب تحصيل</option>
+              <option value="زيارة مقر الدار بمدينة نصر">زيارة مقر الدار بمدينة نصر</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">تاريخ بداية الكفالة / التبرع</label>
+            <input id="df_joinDate" type="date" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block font-bold text-slate-700 mb-1">ملاحظات التواصل والتقارير والزيارات</label>
+            <textarea id="df_notes" rows="2" placeholder="أفضل وقت للتواصل، مواعيد الزيارة المفضلة، أي شروط أو رغبات خاصة..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"></textarea>
+          </div>
+        </div>
+        <div class="pt-3 border-t border-slate-100 flex justify-end gap-2">
+          <button type="button" id="cancelDonorFormBtn" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-bold">إلغاء</button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-brandRed-500 hover:bg-brandRed-600 text-white font-extrabold shadow-sm">حفظ ملف المتبرع / الكفيل</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirm Modal -->
+  <div id="delModal" class="fixed inset-0 z-50 bg-black/55 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 text-center space-y-4">
+      <h4 class="font-extrabold text-base text-slate-900">تأكيد الحذف</h4>
+      <p class="text-xs text-slate-500">هل أنت متأكد من حذف هذا السجل نهائياً؟</p>
+      <div class="flex gap-2 justify-center">
+        <button id="cancelDelBtn" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold">إلغاء</button>
+        <button id="confirmDelBtn" class="px-5 py-2 rounded-xl bg-brandRed-500 text-white text-xs font-bold">نعم، احذف</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-20 lg:bottom-5 left-5 z-50 hidden items-center gap-2 px-4 py-3 rounded-2xl bg-slate-900 text-white text-xs font-bold shadow-2xl">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toastMsg">تم الحفظ</span>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'mosharakt_elkher_v4';
+    const STORAGE_TS = 'mosharakt_elkher_ts_v4';
+    const DB_NAME = 'MosharaktElKherDB';
+    const STORE_NAME = 'snapshot';
+
+    const DEFAULT_STATE = {
+      residents: [
+        { id: 'MK-101', name: 'كريم محمد عبد السلام', nid: '31305120102411', age: 13, gender: 'ذكر', room: 'جناح الأمل — غرفة 1', photo: '', disability: 'متلازمة داون', rehab: 'تخاطب وتنمية مهارات', blood: 'O+', doctor: 'د. إيمان شريف', medical: 'جلسات تخاطب 3 مرات أسبوعياً — حالة مستقرة', sponsorStatus: 'تم (مكفول بالكامل)', sponsorName: 'أ. شريف المنصور', monthlyNeed: 2000, school: 'مدرسة التربية الفكرية — مدينة نصر', talents: 'الرسم والتلوين والسباحة', joinDate: '2021-04-10', notes: 'اجتماعي جداً ومحبوب من المشرفين' },
+        { id: 'MK-102', name: 'نور الهدى محمود', nid: '31809150101842', age: 8, gender: 'أنثى', room: 'جناح الزهور — غرفة 2', photo: '', disability: 'إعاقة حركية', rehab: 'علاج طبيعي وحركي', blood: 'A+', doctor: 'د. طارق عزمي', medical: 'جلسات علاج طبيعي وتأهيل حركي منتظمة', sponsorStatus: 'جاري (قيد المراجعة)', sponsorName: 'طلب: د. سارة عبد الله', monthlyNeed: 2500, school: 'مدرسة دمج بمدينة نصر', talents: 'القصص المصورة والموسيقى', joinDate: '2022-09-01', notes: 'تُظهر تحسناً رائعاً في الحركة مع الجلسات' },
+        { id: 'MK-103', name: 'ياسين أحمد علي', nid: '31602110103319', age: 10, gender: 'ذكر', room: 'جناح الأمل — غرفة 3', photo: '', disability: 'طيف توحد', rehab: 'دعم نفسي وسلوكي', blood: 'B+', doctor: 'د. هبة الله سمير', medical: 'برنامج تعديل سلوك وتكامل حسي', sponsorStatus: 'جاري (قيد المراجعة)', sponsorName: 'طلب: م. تامر الجندي', monthlyNeed: 2200, school: 'مركز التأهيل التعليمي بالدار', talents: 'تركيب الألغاز والمكعبات', joinDate: '2023-01-15', notes: 'يتجاوب بشكل ممتاز مع الأنشطة الفنية' },
+        { id: 'MK-104', name: 'آية إبراهيم حسن', nid: '30511040100922', age: 21, gender: 'أنثى', room: 'جناح الياسمين — غرفة 1', photo: '', disability: 'إعاقة ذهنية بسيطة / متوسطة', rehab: 'تأهيل مهني وفني', blood: 'O+', doctor: 'أ. منال فوزي', medical: 'متابعة صحية دورية — صحة جيدة', sponsorStatus: 'تم (مكفول بالكامل)', sponsorName: 'مجموعة أهل الخير بمدينة نصر', monthlyNeed: 1800, school: 'ورشة التأهيل المهني والأشغال', talents: 'الكروشيه والمشغولات اليدوية', joinDate: '2018-06-20', notes: 'تنتج مشغولات يدوية رائعة تُعرض في معارض الدار' },
+        { id: 'MK-105', name: 'أنس خالد فاروق', nid: '32007180100511', age: 6, gender: 'ذكر', room: 'جناح البراعم — غرفة 1', photo: '', disability: 'صعوبات تعلم وتخاطب', rehab: 'تعليم خاص ودمج', blood: 'A+', doctor: 'د. إيمان شريف', medical: 'تطعيمات مكتملة ومتابعة نطق', sponsorStatus: 'مكفول جزئياً', sponsorName: 'أ. هاني الشناوي', monthlyNeed: 1800, school: 'تمهيدي دمج — مدينة نصر', talents: 'الأناشيد ولعب الكرة', joinDate: '2024-03-05', notes: 'طفل مبتسم وسريع الاندماج' },
+        { id: 'MK-106', name: 'حبيبة عادل مصطفى', nid: '30804190102174', age: 18, gender: 'أنثى', room: 'جناح الياسمين — غرفة 3', photo: '', disability: 'إعاقة سمعية / بصرية', rehab: 'تأهيل مهني وفني', blood: 'AB+', doctor: 'د. علاء الدين', medical: 'متابعة سماعة طبية وصيانة دورية', sponsorStatus: 'يحتاج كفالة', sponsorName: '', monthlyNeed: 2000, school: 'مدرسة الأمل — مدينة نصر', talents: 'الخياطة وتصميم الإكسسوارات', joinDate: '2019-10-12', notes: 'تحتاج كفالة شاملة للرعاية والتأهيل' },
+        { id: 'MK-107', name: 'معاذ طارق السيد', nid: '31903140104412', age: 7, gender: 'ذكر', room: 'جناح البراعم — غرفة 2', photo: '', disability: 'طيف توحد', rehab: 'تخاطب وتنمية مهارات', blood: 'O+', doctor: 'د. إيمان شريف', medical: 'جلسات تخاطب وتكامل حسي مرتين أسبوعياً', sponsorStatus: 'جاري (قيد المراجعة)', sponsorName: 'طلب: أ. نيفين حسام الدين', monthlyNeed: 2300, school: 'مركز التأهيل التعليمي بالدار', talents: 'الألعاب الإيقاعية والتلوين', joinDate: '2024-08-19', notes: 'تطور ملحوظ في التواصل البصري والنطق' },
+        { id: 'MK-108', name: 'ملك سامح فؤاد', nid: '31507220103981', age: 11, gender: 'أنثى', room: 'جناح الزهور — غرفة 1', photo: '', disability: 'متلازمة داون', rehab: 'تعليم خاص ودمج', blood: 'B+', doctor: 'أ. نادية كمال', medical: 'متابعة دورية للقلب والغدة — مستقرة تماماً', sponsorStatus: 'تم (مكفول بالكامل)', sponsorName: 'الحاج محمود العريان', monthlyNeed: 2000, school: 'مدرسة التربية الفكرية — مدينة نصر', talents: 'حفظ الأناشيد والتمثيل المسرحي', joinDate: '2020-11-03', notes: 'تشارك في حفلات الدار بحماس كبير' },
+        { id: 'MK-109', name: 'عمر وليد نبيل', nid: '31110050101623', age: 15, gender: 'ذكر', room: 'جناح الأمل — غرفة 4', photo: '', disability: 'إعاقة حركية', rehab: 'علاج طبيعي وحركي', blood: 'A+', doctor: 'د. طارق عزمي', medical: 'كرسي متحرك مجهز + علاج طبيعي 3 مرات أسبوعياً', sponsorStatus: 'يحتاج كفالة', sponsorName: '', monthlyNeed: 2600, school: 'إعدادي دمج — مدينة نصر', talents: 'الحاسب الآلي والشطرنج', joinDate: '2021-01-25', notes: 'متفوق دراسياً ويحب التكنولوجيا والبرمجة البسيطة' },
+        { id: 'MK-110', name: 'جنى حسام الدين', nid: '32101100105109', age: 5, gender: 'أنثى', room: 'جناح البراعم — غرفة 3', photo: '', disability: 'صعوبات تعلم وتخاطب', rehab: 'تخاطب وتنمية مهارات', blood: 'O-', doctor: 'د. إيمان شريف', medical: 'بداية برنامج التخاطب المبكر — استجابة ممتازة', sponsorStatus: 'مكفول جزئياً', sponsorName: 'د. مروة الشافعي', monthlyNeed: 1900, school: 'حضانة الدار المجهزة', talents: 'اللعب بالصلصال والقصص', joinDate: '2025-02-11', notes: 'أصغر أبناء الدار وتحتاج كفالة تكميلية' },
+        { id: 'MK-111', name: 'زياد أشرف محسن', nid: '30308170100745', age: 23, gender: 'ذكر', room: 'جناح الشباب — غرفة 1', photo: '', disability: 'إعاقة ذهنية بسيطة / متوسطة', rehab: 'تأهيل مهني وفني', blood: 'B+', doctor: 'أ. منال فوزي', medical: 'صحة جيدة — فحص دوري كل 6 أشهر', sponsorStatus: 'تم (مكفول بالكامل)', sponsorName: 'م. خالد أبو الفتوح', monthlyNeed: 1800, school: 'ورشة النجارة والأعمال الفنية بالدار', talents: 'الأعمال الخشبية وزراعة النباتات', joinDate: '2016-05-14', notes: 'يساعد المشرفين في تنظيم الأنشطة اليومية' },
+        { id: 'MK-112', name: 'فريدة محمد رجب', nid: '31406280102890', age: 12, gender: 'أنثى', room: 'جناح الزهور — غرفة 4', photo: '', disability: 'إعاقة سمعية / بصرية', rehab: 'دعم نفسي وسلوكي', blood: 'A+', doctor: 'د. هبة الله سمير', medical: 'متابعة بصرية ونظارة طبية خاصة + دعم نفسي', sponsorStatus: 'يحتاج كفالة', sponsorName: '', monthlyNeed: 2100, school: 'مدرسة النور والأمل — دمج', talents: 'الموسيقى والأشغال اليدوية', joinDate: '2022-04-18', notes: 'هادئة ومجتهدة وتحتاج كفيلاً دائماً' }
+      ],
+      donors: [
+        { id: 'DN-301', name: 'أ. شريف المنصور', role: 'كفيل دائم', status: 'نشط / منتظم', photo: '', nid: '28204150101234', phone: '01012345678', whatsapp: '01012345678', email: 'sherif.mansour@example.com', job: 'مدير مالي', workplace: 'شركة النيل للمقاولات الهندسية', social: 'متزوج', city: 'المعادي — القاهرة', address: 'شارع 9، عمارة 14، المعادي الجديدة، القاهرة', preferredMethod: 'إنستا باي (InstaPay)', monthlyCommit: 2000, sponsoredChildId: 'MK-101', sponsoredChildName: 'كريم محمد عبد السلام', joinDate: '2024-06-01', notes: 'يزور كريم كل شهرين ويفضل استلام تقرير ربع سنوي على الواتساب' },
+        { id: 'DN-302', name: 'د. سارة عبد الله منصور', role: 'متقدم لكفالة', status: 'جاري المراجعة', photo: '', nid: '28909200104512', phone: '01066554433', whatsapp: '01066554433', email: 'dr.sara.abdallah@example.com', job: 'طبيبة أطفال', workplace: 'مستشفى عين شمس التخصصي', social: 'متزوجة', city: 'مدينة نصر — القاهرة', address: 'شارع عباس العقاد، المنطقة السادسة، مدينة نصر', preferredMethod: 'إنستا باي (InstaPay)', monthlyCommit: 2500, sponsoredChildId: 'MK-102', sponsoredChildName: 'نور الهدى محمود', joinDate: '2026-12-28', notes: 'متقدمة لكفالة نور الهدى — جاري تحديد موعد زيارة الدار يوم السبت' },
+        { id: 'DN-303', name: 'م. تامر الجندي', role: 'متقدم لكفالة', status: 'جاري المراجعة', photo: '', nid: '28511080102871', phone: '01144332211', whatsapp: '01144332211', email: 'tamer.elgendy@example.com', job: 'مهندس اتصالات', workplace: 'الشركة المصرية للاتصالات', social: 'متزوج', city: 'التجمع الخامس — القاهرة الجديدة', address: 'الحي الثالث، فيلا 28، التجمع الخامس', preferredMethod: 'تحويل بنكي', monthlyCommit: 2200, sponsoredChildId: 'MK-103', sponsoredChildName: 'ياسين أحمد علي', joinDate: '2026-12-27', notes: 'زار الدار وتعرف على ياسين وجاري استكمال اعتماد الإدارة' },
+        { id: 'DN-304', name: 'مجموعة أهل الخير بمدينة نصر', role: 'مجموعة / جهة داعمة', status: 'نشط / منتظم', photo: '', nid: '', phone: '01122334455', whatsapp: '01122334455', email: 'ahl.elkher.nasr@example.com', job: 'مبادرة مجتمعية خيرية', workplace: 'مقر تنسيق مدينة نصر', social: 'مجموعة متطوعين', city: 'مدينة نصر — القاهرة', address: 'شارع مكرم عبيد، مدينة نصر', preferredMethod: 'زيارة مقر الدار بمدينة نصر', monthlyCommit: 6000, sponsoredChildId: 'MK-104', sponsoredChildName: 'آية إبراهيم حسن', joinDate: '2023-02-15', notes: 'يدعمون إطعام الدار وكفالة آية بشكل شهري منتظم في أول كل شهر' },
+        { id: 'DN-305', name: 'أ. هاني الشناوي', role: 'كفيل دائم', status: 'متابعة دورية', photo: '', nid: '28007120103390', phone: '01022446688', whatsapp: '01022446688', email: 'hany.shenawy@example.com', job: 'مدير استيراد وتصدير', workplace: 'مكتب الشناوي للتجارة الدولية', social: 'متزوج', city: 'مصر الجديدة — القاهرة', address: 'ميدان روكسي، برج الأندلس، مصر الجديدة', preferredMethod: 'فودافون كاش (01044100013)', monthlyCommit: 1000, sponsoredChildId: 'MK-105', sponsoredChildName: 'أنس خالد فاروق', joinDate: '2025-05-10', notes: 'كفيل جزئي للطفل أنس ويشارك في هدايا الأعياد' },
+        { id: 'DN-306', name: 'د. مروة الشافعي', role: 'متبرع دوري', status: 'نشط / منتظم', photo: '', nid: '28703190105122', phone: '01299887766', whatsapp: '01299887766', email: 'marwa.shafie@example.com', job: 'أستاذة جامعية', workplace: 'جامعة القاهرة — كلية الصيدلة', social: 'متزوجة', city: 'المعادي — القاهرة', address: 'شارع 216، دجلة المعادي، القاهرة', preferredMethod: 'تحويل بنكي', monthlyCommit: 4500, sponsoredChildId: 'MK-110', sponsoredChildName: 'جنى حسام الدين', joinDate: '2024-11-20', notes: 'راعية رحلات الدار الترفيهية وتشارك في كفالة جنى' },
+        { id: 'DN-307', name: 'الحاج محمود العريان', role: 'كفيل دائم', status: 'نشط / منتظم', photo: '', nid: '26402140100911', phone: '01099112233', whatsapp: '01099112233', email: '', job: 'رجل أعمال (معاش)', workplace: 'عمل خاص — عقارات', social: 'متزوج', city: 'مدينة نصر — القاهرة', address: 'الحي الثامن، بلوك 12، مدينة نصر', preferredMethod: 'زيارة مقر الدار بمدينة نصر', monthlyCommit: 2000, sponsoredChildId: 'MK-108', sponsoredChildName: 'ملك سامح فؤاد', joinDate: '2025-01-01', notes: 'يزور الدار شخصياً يوم الخميس الأول من كل شهر' },
+        { id: 'DN-308', name: 'أ. نيفين حسام الدين', role: 'متقدم لكفالة', status: 'جاري المراجعة', photo: '', nid: '29106050106218', phone: '01277889900', whatsapp: '01277889900', email: 'neveen.hossam@example.com', job: 'مديرة موارد بشرية', workplace: 'بنك مصر — الفرع الرئيسي', social: 'متزوجة', city: 'مصر الجديدة — القاهرة', address: 'شارع الميرغني، عمارة 55، مصر الجديدة', preferredMethod: 'إنستا باي (InstaPay)', monthlyCommit: 2300, sponsoredChildId: 'MK-107', sponsoredChildName: 'معاذ طارق السيد', joinDate: '2026-12-29', notes: 'بانتظار استكمال استمارة الكفالة والتوقيع' },
+        { id: 'DN-309', name: 'م. خالد أبو الفتوح', role: 'كفيل دائم', status: 'نشط / منتظم', photo: '', nid: '28408250101944', phone: '01033445566', whatsapp: '01033445566', email: 'khaled.aboulfotouh@example.com', job: 'مهندس برمجيات', workplace: 'القرية الذكية — قطاع التكنولوجيا', social: 'متزوج', city: 'الشروق — القاهرة', address: 'الحي الأول، مجاورة 3، مدينة الشروق', preferredMethod: 'إنستا باي (InstaPay)', monthlyCommit: 1800, sponsoredChildId: 'MK-111', sponsoredChildName: 'زياد أشرف محسن', joinDate: '2025-09-01', notes: 'يدعم ورشة التأهيل المهني لزياد بانتظام' },
+        { id: 'DN-310', name: 'أ. ياسمين فوزي', role: 'متبرع دوري', status: 'متابعة دورية', photo: '', nid: '29301170107421', phone: '01088776655', whatsapp: '01088776655', email: 'yasmin.fawzy@example.com', job: 'صيدلانية', workplace: 'سلسلة صيدليات القاهرة الجديدة', social: 'أنسة', city: 'الرحاب — القاهرة الجديدة', address: 'المرحلة الرابعة، مجموعة 72، مدينة الرحاب', preferredMethod: 'إنستا باي (InstaPay)', monthlyCommit: 2500, sponsoredChildId: 'MK-102', sponsoredChildName: 'نور الهدى محمود', joinDate: '2026-06-15', notes: 'تساهم في جلسات العلاج الطبيعي والأدوية بانتظام' },
+        { id: 'DN-311', name: 'أ. رانيا عبد العزيز', role: 'متقدم لكفالة', status: 'جاري المراجعة', photo: '', nid: '29004120108312', phone: '01555667788', whatsapp: '01555667788', email: 'rania.abdelaziz@example.com', job: 'محاسبة قانونية', workplace: 'مكتب استشارات مالية بالمهندسين', social: 'متزوجة', city: 'الشيخ زايد — الجيزة', address: 'الحي الرابع، المجاورة الثانية، الشيخ زايد', preferredMethod: 'تحويل بنكي', monthlyCommit: 2600, sponsoredChildId: 'MK-109', sponsoredChildName: 'عمر وليد نبيل', joinDate: '2026-12-29', notes: 'طلبت تغطية جلسات العلاج الطبيعي والكرسي الطبي لعمر' },
+        { id: 'DN-312', name: 'أ. وليد سعيد', role: 'متقدم لكفالة', status: 'موقوف مؤقتاً', photo: '', nid: '28612010104109', phone: '01222334411', whatsapp: '01222334411', email: 'walid.said@example.com', job: 'مدير مبيعات', workplace: 'شركة مستلزمات طبية بالجيزة', social: 'متزوج', city: 'المهندسين — الجيزة', address: 'شارع جامعة الدول العربية، المهندسين', preferredMethod: 'فودافون كاش (01044100013)', monthlyCommit: 1000, sponsoredChildId: 'MK-106', sponsoredChildName: 'حبيبة عادل مصطفى', joinDate: '2026-12-20', notes: 'اعتذر لظروف سفر مفاجئة ويمكن التواصل معه عند عودته' }
+      ],
+      sponsorshipRequests: [
+        { id: 'REQ-201', applicantName: 'د. سارة عبد الله منصور', phone: '01066554433', city: 'مدينة نصر — القاهرة', childId: 'MK-102', childName: 'نور الهدى محمود', sponsorshipType: 'كفالة شهرية شاملة', amount: 2500, requestDate: '2026-12-28', status: 'جاري المراجعة', notes: 'تم استلام صورة البطاقة وجاري تحديد موعد زيارة الدار' },
+        { id: 'REQ-202', applicantName: 'م. تامر الجندي', phone: '01144332211', city: 'التجمع الخامس', childId: 'MK-103', childName: 'ياسين أحمد علي', sponsorshipType: 'كفالة جلسات تأهيل', amount: 2200, requestDate: '2026-12-27', status: 'تحت الدراسة والزيارة', notes: 'زار الدار يوم الأحد وجاري اعتماد ملف الكفالة بالإدارة' },
+        { id: 'REQ-203', applicantName: 'أ. نيفين حسام الدين', phone: '01277889900', city: 'مصر الجديدة', childId: 'MK-107', childName: 'معاذ طارق السيد', sponsorshipType: 'كفالة شهرية شاملة', amount: 2300, requestDate: '2026-12-29', status: 'بانتظار استكمال الأوراق', notes: 'ترغب في تحويل شهري ثابت عبر إنستا باي — بانتظار توقيع الاستمارة' },
+        { id: 'REQ-204', applicantName: 'أ. شريف المنصور', phone: '01012345678', city: 'المعادي — القاهرة', childId: 'MK-101', childName: 'كريم محمد عبد السلام', sponsorshipType: 'كفالة شهرية شاملة', amount: 2000, requestDate: '2026-12-10', status: 'تمت الموافقة والتفعيل', notes: 'كفالة مفعلة ومنتظمة شهرياً مع تقارير متابعة ربع سنوية' },
+        { id: 'REQ-205', applicantName: 'الحاج محمود العريان', phone: '01099112233', city: 'مدينة نصر — القاهرة', childId: 'MK-108', childName: 'ملك سامح فؤاد', sponsorshipType: 'كفالة شهرية شاملة', amount: 2000, requestDate: '2026-12-15', status: 'تمت الموافقة والتفعيل', notes: 'تم التفعيل وسداد أول شهرين نقداً بمقر الدار' },
+        { id: 'REQ-206', applicantName: 'أ. رانيا عبد العزيز', phone: '01555667788', city: 'الشيخ زايد', childId: 'MK-109', childName: 'عمر وليد نبيل', sponsorshipType: 'كفالة علاج وأدوية', amount: 2600, requestDate: '2026-12-29', status: 'جاري المراجعة', notes: 'طلبت تغطية جلسات العلاج الطبيعي والكرسي الطبي لعمر' },
+        { id: 'REQ-207', applicantName: 'م. خالد أبو الفتوح', phone: '01033445566', city: 'الشروق — القاهرة', childId: 'MK-111', childName: 'زياد أشرف محسن', sponsorshipType: 'كفالة تعليمية ودمج', amount: 1800, requestDate: '2026-12-05', status: 'تمت الموافقة والتفعيل', notes: 'كفالة مفعلة لورشة التأهيل المهني والإقامة' },
+        { id: 'REQ-208', applicantName: 'أ. وليد سعيد', phone: '01222334411', city: 'المهندسين — الجيزة', childId: 'MK-106', childName: 'حبيبة عادل مصطفى', sponsorshipType: 'كفالة شهرية شاملة', amount: 1000, requestDate: '2026-12-20', status: 'مرفوض / معتذر', notes: 'اعتذر المتقدم لظروف سفر مفاجئة وتم إعادة فتح الكفالة للطفلة' }
+      ],
+      donations: [
+        { id: 'MK-D501', donor: 'أ. شريف المنصور', phone: '01012345678', program: 'كفالة أيتام ذوي الإعاقة', amount: 4000, method: 'إنستا باي (InstaPay)', date: '2026-12-26', child: 'كريم محمد عبد السلام', status: 'تم التحصيل' },
+        { id: 'MK-D502', donor: 'أ. هاني الشناوي', phone: '01022446688', program: 'كفالة أيتام ذوي الإعاقة', amount: 1000, method: 'فودافون كاش (01044100013)', date: '2026-12-27', child: 'أنس خالد فاروق', status: 'تم التحصيل' },
+        { id: 'MK-D503', donor: 'مجموعة أهل الخير بمدينة نصر', phone: '01122334455', program: 'إطعام وإعاشة يومية للدار', amount: 6000, method: 'زيارة مقر الدار بمدينة نصر', date: '2026-12-28', child: 'آية إبراهيم حسن', status: 'تم التحصيل' },
+        { id: 'MK-D504', donor: 'د. مروة الشافعي', phone: '01299887766', program: 'صندوق الرحلات والترفيه المجهز', amount: 4500, method: 'تحويل بنكي', date: '2026-12-28', child: 'جنى حسام الدين', status: 'تم التحصيل' },
+        { id: 'MK-D505', donor: 'الحاج محمود العريان', phone: '01099112233', program: 'كفالة أيتام ذوي الإعاقة', amount: 4000, method: 'زيارة مقر الدار بمدينة نصر', date: '2026-12-28', child: 'ملك سامح فؤاد', status: 'تم التحصيل' },
+        { id: 'MK-D506', donor: 'أ. ياسمين فوزي', phone: '01088776655', program: 'جلسات علاج طبيعي وتخاطب', amount: 2500, method: 'إنستا باي (InstaPay)', date: '2026-12-29', child: 'نور الهدى محمود', status: 'جاري التأكيد' },
+        { id: 'MK-D507', donor: 'م. كريم الدسوقي', phone: '01155443322', program: 'أدوية ورعاية صحية وأجهزة تعويضية', amount: 3200, method: 'تحويل بنكي', date: '2026-12-29', child: 'عمر وليد نبيل', status: 'قيد المراجعة' },
+        { id: 'MK-D508', donor: 'فاعل خير', phone: '01044100013', program: 'صدقة جارية وأعمال خيرية عامة', amount: 1500, method: 'فودافون كاش (01044100013)', date: '2026-12-29', child: '', status: 'تم التحصيل' },
+        { id: 'MK-D509', donor: 'م. خالد أبو الفتوح', phone: '01033445566', program: 'كفالة أيتام ذوي الإعاقة', amount: 1800, method: 'إنستا باي (InstaPay)', date: '2026-12-29', child: 'زياد أشرف محسن', status: 'تم التحصيل' },
+        { id: 'MK-D510', donor: 'د. أميرة عبد الحميد', phone: '01211998877', program: 'جلسات علاج طبيعي وتخاطب', amount: 2000, method: 'مندوب تحصيل', date: '2026-12-30', child: 'فريدة محمد رجب', status: 'جاري التأكيد' }
+      ],
+      programs: [
+        { id: 'PR-1', name: 'تخاطب وتنمية مهارات', spec: 'د. إيمان شريف', sched: 'السبت والاثنين والأربعاء — 11 ص', desc: 'جلسات فردية لتطوير النطق والتواصل والمهارات الإدراكية.' },
+        { id: 'PR-2', name: 'علاج طبيعي وحركي', spec: 'د. طارق عزمي', sched: 'الأحد والثلاثاء والخميس — 12 ظ', desc: 'تأهيل حركي وتقوية عضلات للأبناء ذوي الإعاقة الحركية.' },
+        { id: 'PR-3', name: 'دعم نفسي وسلوكي', spec: 'د. هبة الله سمير', sched: 'الأحد والأربعاء — 2 م', desc: 'برامج تعديل سلوك وتكامل حسي ورعاية نفسية شاملة.' },
+        { id: 'PR-4', name: 'تعليم خاص ودمج', spec: 'أ. نادية كمال', sched: 'يومياً (السبت–الخميس) — 9 ص', desc: 'متابعة تعليمية ومناهج تربية فكرية ودمج مدرسي.' },
+        { id: 'PR-5', name: 'تأهيل مهني وفني', spec: 'أ. منال فوزي', sched: 'الاثنين والخميس — 3 م', desc: 'تدريب الشباب والفتيات (حتى 25 سنة) على المشغولات اليدوية والفنون.' }
+      ],
+      trips: [
+        { id: 'TR-1', title: 'يوم ترفيهي بالحديقة الدولية بمدينة نصر', dest: 'الحديقة الدولية — مدينة نصر', date: '2027-01-16', sup: 'أ. حازم ومشرفات الدار', sponsor: 'د. مروة الشافعي', cost: 4500, participants: ['MK-101', 'MK-102', 'MK-103', 'MK-105', 'MK-108', 'MK-110'] },
+        { id: 'TR-2', title: 'رحلة ترفيهية مجهزة إلى كيدزانيا / حديقة الأسرة', dest: 'القاهرة الجديدة', date: '2027-01-30', sup: 'فريق التأهيل والأنشطة', sponsor: 'صندوق الرحلات بالدار', cost: 7200, participants: ['MK-101', 'MK-104', 'MK-106', 'MK-109', 'MK-111', 'MK-112'] }
+      ]
+    };
+
+    let state = { residents: [], donors: [], sponsorshipRequests: [], donations: [], programs: [], trips: [] };
+    let idb = null, dbEngine = 'IndexedDB + LocalStorage', lastBackup = '';
+    let currentView = 'home', currentRTab = 'cards', currentDTab = 'sponsor', currentCTab = 'rehab';
+    let formStep = 1, uploadedPhoto = '', activeProfileId = null, activeProfileTab = 'info';
+    let donorViewMode = 'cards', activeDonorId = null, activeDonorTab = 'info', uploadedDonorPhoto = '';
+    let activeTripId = null, pendingDel = null;
+    let donChart = null, rehabChart = null;
+
+    // ==================== STORAGE (IndexedDB + LocalStorage) ====================
+    function compressPhoto(url, max = 360) {
+      return new Promise(res => {
+        const img = new Image();
+        img.onload = () => {
+          let w = img.width, h = img.height;
+          if (w > max || h > max) {
+            if (w > h) { h = Math.round(h * max / w); w = max; } else { w = Math.round(w * max / h); h = max; }
+          }
+          const c = document.createElement('canvas'); c.width = w; c.height = h;
+          c.getContext('2d').drawImage(img, 0, 0, w, h);
+          try { res(c.toDataURL('image/jpeg', 0.78)); } catch { res(url); }
+        };
+        img.onerror = () => res(url);
+        img.src = url;
+      });
+    }
+
+    function openDB() {
+      return new Promise(res => {
+        if (typeof indexedDB === 'undefined') { dbEngine = 'LocalStorage'; res(null); return; }
+        try {
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = e => { if (!e.target.result.objectStoreNames.contains(STORE_NAME)) e.target.result.createObjectStore(STORE_NAME, { keyPath: 'k' }); };
+          req.onsuccess = e => { idb = e.target.result; res(idb); };
+          req.onerror = () => { dbEngine = 'LocalStorage'; res(null); };
+        } catch { dbEngine = 'LocalStorage'; res(null); }
+      });
+    }
+
+    async function loadState() {
+      let idbData = null, idbTs = 0, lsData = null, lsTs = 0;
+      const db = await openDB();
+      if (db) {
+        try {
+          const snap = await new Promise(res => {
+            const tx = db.transaction(STORE_NAME, 'readonly');
+            const r1 = tx.objectStore(STORE_NAME).get('data_v4');
+            const r2 = tx.objectStore(STORE_NAME).get('bk');
+            let out = null;
+            r1.onsuccess = () => out = r1.result;
+            r2.onsuccess = () => { if (r2.result?.v) lastBackup = r2.result.v; };
+            tx.oncomplete = () => res(out); tx.onerror = () => res(null);
+          });
+          if (snap?.v?.residents) { idbData = snap.v; idbTs = Number(snap.ts) || 1; }
+        } catch {}
+      }
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) { const p = JSON.parse(raw); if (p?.residents) { lsData = p; lsTs = Number(localStorage.getItem(STORAGE_TS)) || 1; } }
+        if (!lastBackup) lastBackup = localStorage.getItem('mk_last_bk') || '';
+      } catch {}
+
+      if (idbData && lsData) state = idbTs >= lsTs ? idbData : lsData;
+      else if (idbData) state = idbData;
+      else if (lsData) state = lsData;
+      else state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      if (!Array.isArray(state.sponsorshipRequests)) state.sponsorshipRequests = JSON.parse(JSON.stringify(DEFAULT_STATE.sponsorshipRequests));
+      if (!Array.isArray(state.donors)) state.donors = JSON.parse(JSON.stringify(DEFAULT_STATE.donors));
+      saveState();
+    }
+
+    function saveState() {
+      const ts = Date.now();
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); localStorage.setItem(STORAGE_TS, String(ts)); } catch {}
+      if (idb) { try { idb.transaction(STORE_NAME, 'readwrite').objectStore(STORE_NAME).put({ k: 'data_v4', v: state, ts }); } catch {} }
+    }
+
+    function dlFile(name, content, mime) {
+      if (window.AndroidBridge?.saveFile) { try { window.AndroidBridge.saveFile(name, content, mime); return; } catch {} }
+      const b = new Blob([content], { type: mime }), u = URL.createObjectURL(b), a = document.createElement('a');
+      a.href = u; a.download = name; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(u), 1000);
+    }
+
+    // ==================== HELPERS ====================
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    const egp = n => (Number(n) || 0).toLocaleString('ar-EG') + ' ج.م';
+    const ini = n => { const p = (n || 'م').trim().split(/\s+/); return ((p[0]?.[0] || '') + (p[1]?.[0] || '')).trim() || 'م'; };
+    const avatar = (r, sz = 'w-11 h-11 text-xs') => r.photo
+      ? `<img src="${r.photo}" alt="${esc(r.name)}" class="${sz} rounded-2xl object-cover border-2 border-brandBlue-100 shrink-0" />`
+      : `<div class="${sz} rounded-2xl ${r.gender === 'أنثى' ? 'bg-brandRed-50 text-brandRed-600' : 'bg-brandBlue-50 text-brandBlue-700'} font-black flex items-center justify-center shrink-0">${esc(ini(r.name))}</div>`;
+    const isFullSponsored = st => st === 'تم (مكفول بالكامل)' || st === 'مكفول بالكامل';
+    const spBadge = st => isFullSponsored(st)
+      ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brandGreen-50 text-brandGreen-700">تم (مكفول بالكامل)</span>`
+      : st === 'جاري (قيد المراجعة)'
+      ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brandBlue-50 text-brandBlue-700">جاري (قيد المراجعة)</span>`
+      : st === 'مكفول جزئياً'
+      ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700">مكفول جزئياً</span>`
+      : `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brandRed-50 text-brandRed-600">يحتاج كفالة</span>`;
+    const reqBadge = st => st === 'تمت الموافقة والتفعيل'
+      ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brandGreen-50 text-brandGreen-700">${esc(st)}</span>`
+      : st === 'تحت الدراسة والزيارة'
+      ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brandBlue-50 text-brandBlue-700">${esc(st)}</span>`
+      : st === 'بانتظار استكمال الأوراق'
+      ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-50 text-purple-700">${esc(st)}</span>`
+      : st === 'مرفوض / معتذر'
+      ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700">${esc(st)}</span>`
+      : `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700">${esc(st || 'جاري المراجعة')}</span>`;
+    const donBadge = st => st === 'تم التحصيل'
+      ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-brandGreen-50 text-brandGreen-700">تم التحصيل</span>`
+      : st === 'قيد المراجعة'
+      ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-brandBlue-50 text-brandBlue-700">قيد المراجعة</span>`
+      : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700">${esc(st || 'جاري التأكيد')}</span>`;
+    const donorStatusBadge = st => st === 'نشط / منتظم'
+      ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-brandGreen-50 text-brandGreen-700">${esc(st)}</span>`
+      : st === 'جاري المراجعة'
+      ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700">${esc(st)}</span>`
+      : st === 'متابعة دورية'
+      ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-brandBlue-50 text-brandBlue-700">${esc(st)}</span>`
+      : `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600">${esc(st || 'نشط / منتظم')}</span>`;
+    const donorAvatar = (d, sz = 'w-11 h-11 text-xs') => d.photo
+      ? `<img src="${d.photo}" alt="${esc(d.name)}" class="${sz} rounded-2xl object-cover border-2 border-brandBlue-100 shrink-0" />`
+      : `<div class="${sz} rounded-2xl bg-brandBlue-50 text-brandBlue-800 font-black flex items-center justify-center shrink-0">${esc(ini(d.name))}</div>`;
+
+    function toast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      t.classList.remove('hidden'); t.classList.add('flex');
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => { t.classList.add('hidden'); t.classList.remove('flex'); }, 3000);
+    }
+
+    // ==================== NAVIGATION ====================
+    function switchView(v) {
+      currentView = v;
+      document.querySelectorAll('.view-section').forEach(s => s.classList.add('hidden'));
+      document.getElementById(`view-${v}`)?.classList.remove('hidden');
+      document.querySelectorAll('.top-pill, .bottom-nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderAll();
+    }
+
+    // ==================== RENDER HOME ====================
+    function renderHome() {
+      const sp = state.residents.filter(r => isFullSponsored(r.sponsorStatus)).length;
+      const need = state.residents.filter(r => !isFullSponsored(r.sponsorStatus));
+      const pendingReqs = (state.sponsorshipRequests || []).filter(q => q.status !== 'تمت الموافقة والتفعيل' && q.status !== 'مرفوض / معتذر').length;
+      const sumDon = state.donations.reduce((a, b) => a + (Number(b.amount) || 0), 0);
+
+      document.getElementById('kpiTotal').textContent = state.residents.length;
+      document.getElementById('kpiSponsored').textContent = sp;
+      document.getElementById('kpiNeedSp').textContent = `${need.length} بانتظار كفيل • ${pendingReqs} طلب مراجعة`;
+      document.getElementById('kpiDonations').textContent = egp(sumDon);
+      document.getElementById('kpiDonCount').textContent = `${state.donations.length} عملية موثقة`;
+      document.getElementById('kpiTrips').textContent = state.trips.length;
+      document.getElementById('kpiRehabSub').textContent = `${state.programs.length} برامج تأهيل`;
+
+      document.getElementById('homeSponsorList').innerHTML = need.slice(0, 4).map(r => `
+        <div class="p-4 hover:bg-slate-50 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0 cursor-pointer" data-open-pm="${r.id}">
+            ${avatar(r, 'w-11 h-11 text-xs')}
+            <div class="min-w-0">
+              <p class="font-extrabold text-xs sm:text-sm text-slate-900 truncate">${esc(r.name)}</p>
+              <p class="text-[11px] text-slate-500">${r.age ? r.age + ' سنة • ' : ''}${esc(r.rehab)}</p>
+            </div>
+          </div>
+          <button data-open-sp="${r.id}" class="px-3.5 py-1.5 rounded-xl bg-brandRed-500 text-white text-[11px] font-extrabold shrink-0">اكفله</button>
+        </div>
+      `).join('') || `<div class="p-6 text-center text-xs text-slate-400">جميع الأبناء مكفولون بحمد الله</div>`;
+
+      document.getElementById('homeTripsList').innerHTML = state.trips.slice(0, 4).map(t => `
+        <div class="p-4 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <p class="font-extrabold text-xs sm:text-sm text-brandBlue-800 truncate">${esc(t.title)}</p>
+            <p class="text-[11px] text-slate-500">${esc(t.dest)} • <span class="font-mono">${esc(t.date)}</span></p>
+          </div>
+          <span class="px-2.5 py-1 rounded-xl bg-brandGreen-50 text-brandGreen-700 text-[11px] font-extrabold shrink-0">${(t.participants || []).length} مشارك</span>
+        </div>
+      `).join('') || `<div class="p-6 text-center text-xs text-slate-400">لا توجد رحلات حالياً</div>`;
+
+      if (typeof Chart !== 'undefined') {
+        const dMap = {};
+        state.donations.forEach(d => { dMap[d.program] = (dMap[d.program] || 0) + (Number(d.amount) || 0); });
+        if (donChart) donChart.destroy();
+        donChart = new Chart(document.getElementById('donChart'), {
+          type: 'doughnut',
+          data: { labels: Object.keys(dMap), datasets: [{ data: Object.values(dMap), backgroundColor: ['#e13b3f', '#2b5d9f', '#16794c', '#f59e0b', '#6366f1'], borderWidth: 2, borderColor: '#fff' }] },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { font: { family: 'Cairo', size: 11 }, boxWidth: 11 } } } }
+        });
+
+        const rMap = {};
+        state.residents.forEach(r => { rMap[r.rehab || 'أخرى'] = (rMap[r.rehab || 'أخرى'] || 0) + 1; });
+        if (rehabChart) rehabChart.destroy();
+        rehabChart = new Chart(document.getElementById('rehabChart'), {
+          type: 'bar',
+          data: { labels: Object.keys(rMap), datasets: [{ label: 'الأبناء', data: Object.values(rMap), backgroundColor: '#2b5d9f', hoverBackgroundColor: '#e13b3f', borderRadius: 10, maxBarThickness: 34 }] },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { stepSize: 1, font: { family: 'Cairo', size: 11 } } }, x: { ticks: { font: { family: 'Cairo', size: 10 } }, grid: { display: false } } } }
+        });
+      }
+    }
+
+    // ==================== RENDER RESIDENTS ====================
+    function renderResidents() {
+      const q = document.getElementById('resSearch').value.trim().toLowerCase();
+      const sp = document.getElementById('resFilterSponsor').value;
+      const rh = document.getElementById('resFilterRehab').value;
+      const gn = document.getElementById('resFilterGender').value;
+      const list = state.residents.filter(r => {
+        if (sp !== 'all' && r.sponsorStatus !== sp) return false;
+        if (rh !== 'all' && r.rehab !== rh) return false;
+        if (gn !== 'all' && r.gender !== gn) return false;
+        if (q && !`${r.name} ${r.id} ${r.nid} ${r.disability} ${r.rehab} ${r.sponsorName}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      document.getElementById('resCountBadge').textContent = `${list.length} سجل`;
+
+      document.getElementById('rpanel-cards').innerHTML = list.length ? list.map(r => `
+        <div class="bento-card rounded-3xl p-5 flex flex-col justify-between gap-3 hover:border-brandBlue-300 transition">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-3 min-w-0">
+              ${avatar(r, 'w-12 h-12 text-sm')}
+              <div class="min-w-0">
+                <h4 class="font-extrabold text-sm text-slate-900 truncate">${esc(r.name)}</h4>
+                <p class="text-[11px] text-slate-500">${r.age ? r.age + ' سنة • ' : ''}${esc(r.gender)} • <span class="font-mono">${esc(r.id)}</span></p>
+              </div>
+            </div>
+            ${spBadge(r.sponsorStatus)}
+          </div>
+          <div class="bg-slate-50 rounded-2xl p-3 text-xs space-y-1 text-slate-600">
+            <p><strong class="text-brandBlue-800">التأهيل:</strong> ${esc(r.rehab)}</p>
+            <p><strong>الاحتياج:</strong> ${esc(r.disability)}</p>
+            <p><strong>الكفيل:</strong> ${esc(r.sponsorName || 'بانتظار كفيل')}</p>
+          </div>
+          <div class="flex items-center justify-between pt-1">
+            <button data-open-pm="${r.id}" class="text-xs font-extrabold text-brandBlue-700 hover:underline">فتح الملف الكامل</button>
+            <div class="flex gap-1.5">
+              <button data-edit-res="${r.id}" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-bold">تعديل</button>
+              ${!isFullSponsored(r.sponsorStatus) ? `<button data-open-sp="${r.id}" class="px-2.5 py-1 rounded-lg bg-brandRed-500 text-white text-[11px] font-bold">اكفله</button>` : ''}
+            </div>
+          </div>
+        </div>
+      `).join('') : `<div class="col-span-full bento-card rounded-2xl p-10 text-center text-xs text-slate-400">لا توجد نتائج</div>`;
+
+      document.getElementById('resTableBody').innerHTML = list.length ? list.map(r => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-3 px-4"><div class="flex items-center gap-2.5">${avatar(r, 'w-9 h-9 text-xs')}<div><button data-open-pm="${r.id}" class="font-bold text-slate-900 hover:text-brandBlue-700">${esc(r.name)}</button><div class="text-[10px] text-slate-400 font-mono">${esc(r.id)}</div></div></div></td>
+          <td class="py-3 px-3">${r.age ? r.age + ' سنة' : '—'} (${esc(r.gender)})</td>
+          <td class="py-3 px-3"><span class="px-2.5 py-1 rounded-lg bg-brandBlue-50 text-brandBlue-700 font-bold text-[11px]">${esc(r.rehab)}</span></td>
+          <td class="py-3 px-3">${spBadge(r.sponsorStatus)}</td>
+          <td class="py-3 px-3 font-semibold text-slate-700">${r.sponsorName ? `<button data-open-person="${esc(r.sponsorName.replace(/^طلب:\s*/, ''))}" class="text-brandBlue-700 hover:underline font-bold">${esc(r.sponsorName)}</button>` : '—'}</td>
+          <td class="py-3 px-4 text-center"><button data-open-pm="${r.id}" class="px-2.5 py-1 rounded-lg bg-brandBlue-50 text-brandBlue-700 font-bold">عرض</button> <button data-del-res="${r.id}" class="px-2 py-1 rounded-lg bg-brandRed-50 text-brandRed-600 font-bold">حذف</button></td>
+        </tr>
+      `).join('') : `<tr><td colspan="6" class="py-8 text-center text-slate-400">لا توجد نتائج</td></tr>`;
+
+      renderQuickLookup();
+    }
+
+    function renderQuickLookup() {
+      const q = document.getElementById('quickLookupInput').value.trim().toLowerCase();
+      const m = q ? state.residents.filter(r => `${r.id} ${r.nid} ${r.name}`.toLowerCase().includes(q)) : state.residents.slice(0, 4);
+      document.getElementById('quickLookupResults').innerHTML = m.map(r => `
+        <div class="bento-card rounded-2xl p-4 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">${avatar(r)}<div><h4 class="font-extrabold text-sm">${esc(r.name)}</h4><p class="text-xs text-slate-500 font-mono">${esc(r.id)} • ${esc(r.nid || '—')}</p></div></div>
+          <button data-open-pm="${r.id}" class="px-3.5 py-1.5 rounded-xl bg-brandBlue-700 text-white text-xs font-bold">الملف</button>
+        </div>
+      `).join('') || `<div class="col-span-full text-center text-xs text-slate-400 py-6">لا يوجد سجل مطابق</div>`;
+    }
+
+    // ==================== RENDER DONATE ====================
+    function renderDonate() {
+      const wait = state.residents.filter(r => !isFullSponsored(r.sponsorStatus)).length;
+      document.getElementById('sponsorWaitBadge').textContent = `${wait} بانتظار الكفالة`;
+      document.getElementById('sponsorGrid').innerHTML = state.residents.map(r => `
+        <div class="bento-card rounded-3xl p-5 flex flex-col justify-between gap-4">
+          <div class="flex items-center gap-3">${avatar(r, 'w-14 h-14 text-base')}<div><h4 class="font-extrabold text-sm">${esc(r.name)}</h4><p class="text-xs text-slate-500">${r.age ? r.age + ' سنة • ' : ''}${esc(r.disability)}</p><div class="mt-1">${spBadge(r.sponsorStatus)}</div></div></div>
+          <div class="bg-slate-50 rounded-2xl p-3 text-xs space-y-1">
+            <p><strong>التأهيل:</strong> ${esc(r.rehab)}</p>
+            <p><strong>الكفيل / المتقدم:</strong> ${esc(r.sponsorName || 'بانتظار متقدم')}</p>
+            <p><strong>الكفالة الشهرية:</strong> <strong class="text-brandRed-600">${egp(r.monthlyNeed)}</strong></p>
+          </div>
+          <button data-open-sp="${r.id}" class="w-full py-2.5 rounded-xl ${isFullSponsored(r.sponsorStatus) ? 'bg-brandBlue-50 text-brandBlue-700' : 'bg-brandRed-500 text-white shadow-sm'} text-xs font-extrabold">${isFullSponsored(r.sponsorStatus) ? 'دعم إضافي / طلب جديد' : 'التقديم لكفالة هذا الابن'}</button>
+        </div>
+      `).join('');
+
+      // Donors & Sponsors Full Profiles Directory
+      const allDonors = state.donors || [];
+      document.getElementById('donorsCountBadge').textContent = allDonors.length;
+      const dq = (document.getElementById('donorSearch')?.value || '').trim().toLowerCase();
+      const drf = document.getElementById('donorFilterRole')?.value || 'all';
+      const dsf = document.getElementById('donorFilterStatus')?.value || 'all';
+      const filteredDonors = allDonors.filter(d => {
+        if (drf !== 'all' && d.role !== drf) return false;
+        if (dsf !== 'all' && d.status !== dsf) return false;
+        if (dq && !`${d.id} ${d.name} ${d.nid || ''} ${d.phone || ''} ${d.whatsapp || ''} ${d.email || ''} ${d.city || ''} ${d.address || ''} ${d.job || ''} ${d.sponsoredChildName || ''} ${d.role || ''} ${d.notes || ''}`.toLowerCase().includes(dq)) return false;
+        return true;
+      });
+
+      document.getElementById('donorCardsGrid').classList.toggle('hidden', donorViewMode !== 'cards');
+      document.getElementById('donorTableWrap').classList.toggle('hidden', donorViewMode !== 'table');
+
+      document.getElementById('donorCardsGrid').innerHTML = filteredDonors.length ? filteredDonors.map(d => `
+        <div class="bento-card rounded-3xl p-5 flex flex-col justify-between gap-3 hover:border-brandBlue-300 transition">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-3 min-w-0">
+              ${donorAvatar(d, 'w-12 h-12 text-sm')}
+              <div class="min-w-0">
+                <h4 class="font-extrabold text-sm text-slate-900 truncate">${esc(d.name)}</h4>
+                <p class="text-[11px] text-slate-500"><span class="font-mono">${esc(d.id)}</span> • ${esc(d.role || 'متبرع')}</p>
+              </div>
+            </div>
+            ${donorStatusBadge(d.status)}
+          </div>
+          <div class="bg-slate-50 rounded-2xl p-3 text-xs space-y-1 text-slate-600">
+            <p><strong>الموبايل:</strong> <span class="font-mono">${esc(d.phone || '—')}</span> ${d.city ? `• ${esc(d.city)}` : ''}</p>
+            <p><strong>الوظيفة:</strong> ${esc(d.job || '—')}</p>
+            <p><strong>الطفل المرتبط:</strong> ${d.sponsoredChildName
+              ? `<button data-open-pm="${esc(d.sponsoredChildId || '')}" class="font-extrabold text-brandRed-600 hover:underline">${esc(d.sponsoredChildName)}</button>`
+              : '<span class="text-slate-500">تبرع عام للدار</span>'}</p>
+            <p><strong>الالتزام الشهري:</strong> <strong class="text-brandGreen-700">${d.monthlyCommit ? egp(d.monthlyCommit) : 'تبرع حر'}</strong> • ${esc(d.preferredMethod || '')}</p>
+          </div>
+          <div class="flex items-center justify-between pt-1">
+            <button data-open-dpm="${esc(d.id)}" class="text-xs font-extrabold text-brandBlue-700 hover:underline">فتح الملف الكامل</button>
+            <div class="flex gap-1.5">
+              <button data-edit-donor="${esc(d.id)}" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-bold">تعديل</button>
+              <button data-del-donor="${esc(d.id)}" class="px-2.5 py-1 rounded-lg bg-rose-50 text-brandRed-600 text-[11px] font-bold">حذف</button>
+            </div>
+          </div>
+        </div>
+      `).join('') : `<div class="col-span-full bento-card rounded-2xl p-10 text-center text-xs text-slate-400">لا توجد ملفات متبرعين مطابقة للبحث</div>`;
+
+      document.getElementById('donorTableBody').innerHTML = filteredDonors.length ? filteredDonors.map(d => `
+        <tr class="hover:bg-slate-50 align-top">
+          <td class="py-3 px-3">
+            <div class="flex items-center gap-2.5">
+              ${donorAvatar(d, 'w-9 h-9 text-xs')}
+              <div>
+                <button data-open-dpm="${esc(d.id)}" class="font-extrabold text-slate-900 hover:text-brandBlue-700 text-right">${esc(d.name)}</button>
+                <div class="text-[10px] text-slate-400 font-mono">${esc(d.id)}${d.nid ? ' • ' + esc(d.nid) : ''}</div>
+              </div>
+            </div>
+          </td>
+          <td class="py-3 px-3">
+            <div class="font-mono font-bold text-slate-700">${esc(d.phone || '—')}</div>
+            <div class="text-[10px] text-slate-500">${esc(d.city || '—')}</div>
+          </td>
+          <td class="py-3 px-3 space-y-1">
+            <div class="font-bold text-brandBlue-800">${esc(d.role || 'متبرع')}</div>
+            <div>${donorStatusBadge(d.status)}</div>
+          </td>
+          <td class="py-3 px-3">
+            ${d.sponsoredChildName
+              ? `<button data-open-pm="${esc(d.sponsoredChildId || '')}" class="font-extrabold text-brandRed-600 hover:underline">${esc(d.sponsoredChildName)}</button><div class="text-[10px] text-slate-400 font-mono">${esc(d.sponsoredChildId || '')}</div>`
+              : '<span class="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-600 text-[10px] font-bold">تبرع عام للدار</span>'}
+          </td>
+          <td class="py-3 px-3">
+            <div class="font-extrabold text-brandGreen-700">${d.monthlyCommit ? egp(d.monthlyCommit) : 'حر'}</div>
+            <div class="text-[10px] text-slate-500">${esc(d.preferredMethod || '')}</div>
+          </td>
+          <td class="py-3 px-3 text-center whitespace-nowrap">
+            <button data-open-dpm="${esc(d.id)}" class="px-2 py-1 rounded-lg bg-brandBlue-50 text-brandBlue-700 font-bold">عرض</button>
+            <button data-edit-donor="${esc(d.id)}" class="px-2 py-1 rounded-lg bg-slate-100 text-slate-700 font-bold">تعديل</button>
+            <button data-del-donor="${esc(d.id)}" class="px-2 py-1 rounded-lg bg-rose-50 text-brandRed-600 font-bold">حذف</button>
+          </td>
+        </tr>
+      `).join('') : `<tr><td colspan="6" class="py-8 text-center text-slate-400">لا توجد ملفات متبرعين مطابقة للبحث</td></tr>`;
+
+      // Sponsorship Requests & Review Tab
+      const reqs = state.sponsorshipRequests || [];
+      const pendingCount = reqs.filter(x => x.status === 'جاري المراجعة' || x.status === 'تحت الدراسة والزيارة' || x.status === 'بانتظار استكمال الأوراق').length;
+      const reviewCount = reqs.filter(x => x.status === 'جاري المراجعة' || x.status === 'تحت الدراسة والزيارة').length;
+      const approvedCount = reqs.filter(x => x.status === 'تمت الموافقة والتفعيل').length;
+      const otherCount = reqs.filter(x => x.status === 'بانتظار استكمال الأوراق' || x.status === 'مرفوض / معتذر').length;
+      document.getElementById('reqPendingBadge').textContent = pendingCount;
+      document.getElementById('reqStatTotal').textContent = reqs.length;
+      document.getElementById('reqStatReview').textContent = reviewCount;
+      document.getElementById('reqStatApproved').textContent = approvedCount;
+      document.getElementById('reqStatOther').textContent = otherCount;
+
+      const rq = (document.getElementById('reqSearch')?.value || '').trim().toLowerCase();
+      const rf = document.getElementById('reqFilterStatus')?.value || 'all';
+      const filteredReqs = reqs.filter(x => {
+        if (rf !== 'all' && x.status !== rf) return false;
+        if (rq && !`${x.id} ${x.applicantName} ${x.phone} ${x.city || ''} ${x.childName} ${x.childId} ${x.sponsorshipType} ${x.status} ${x.notes || ''}`.toLowerCase().includes(rq)) return false;
+        return true;
+      });
+
+      const reqStatuses = ['جاري المراجعة', 'تحت الدراسة والزيارة', 'بانتظار استكمال الأوراق', 'تمت الموافقة والتفعيل', 'مرفوض / معتذر'];
+      document.getElementById('reqTableBody').innerHTML = filteredReqs.length ? filteredReqs.map(x => `
+        <tr class="hover:bg-slate-50 align-top">
+          <td class="py-3 px-3 whitespace-nowrap">
+            <div class="font-mono font-bold text-brandBlue-700">${esc(x.id)}</div>
+            <div class="text-[10px] text-slate-400 font-mono">${esc(x.requestDate || '')}</div>
+          </td>
+          <td class="py-3 px-3">
+            <button data-open-person="${esc(x.applicantName)}" data-person-phone="${esc(x.phone || '')}" class="text-right group">
+              <div class="font-extrabold text-brandBlue-800 group-hover:underline">${esc(x.applicantName)}</div>
+              <div class="text-[11px] text-slate-500 font-mono">${esc(x.phone || '—')}</div>
+              ${x.city ? `<div class="text-[10px] text-slate-400">${esc(x.city)} • اضغط للتفاصيل</div>` : `<div class="text-[10px] text-brandBlue-600">اضغط لعرض/تعديل الملف</div>`}
+            </button>
+          </td>
+          <td class="py-3 px-3">
+            <button data-open-pm="${esc(x.childId)}" class="text-right group">
+              <div class="font-extrabold text-brandRed-600 group-hover:underline">${esc(x.childName)}</div>
+              <div class="text-[10px] text-slate-400 font-mono">${esc(x.childId || '')}</div>
+            </button>
+          </td>
+          <td class="py-3 px-3">
+            <div class="font-bold text-slate-700">${esc(x.sponsorshipType)}</div>
+            <div class="font-extrabold text-brandGreen-700">${egp(x.amount)} / شهرياً</div>
+          </td>
+          <td class="py-3 px-3 space-y-1.5">
+            <div>${reqBadge(x.status)}</div>
+            <select data-req-status="${esc(x.id)}" class="block w-full max-w-[165px] px-2 py-1 rounded-lg border border-slate-200 bg-white text-[11px] font-bold text-slate-700">
+              ${reqStatuses.map(st => `<option value="${st}" ${x.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+            </select>
+          </td>
+          <td class="py-3 px-3 max-w-[200px]">
+            <p class="text-[11px] text-slate-600 leading-relaxed mb-1.5">${esc(x.notes || '—')}</p>
+            <button data-del-req="${esc(x.id)}" class="px-2 py-0.5 rounded-lg bg-rose-50 text-brandRed-600 text-[10px] font-bold">حذف</button>
+          </td>
+        </tr>
+      `).join('') : `<tr><td colspan="6" class="py-8 text-center text-slate-400">لا توجد طلبات كفالة مطابقة للبحث</td></tr>`;
+
+      // Donors & Receipts Ledger
+      const lq = (document.getElementById('ledgerSearch')?.value || '').trim().toLowerCase();
+      const lf = document.getElementById('ledgerFilterStatus')?.value || 'all';
+      const filteredDons = state.donations.filter(d => {
+        const st = d.status || 'تم التحصيل';
+        if (lf !== 'all' && st !== lf) return false;
+        if (lq && !`${d.id} ${d.donor} ${d.phone} ${d.child || ''} ${d.program} ${d.method} ${st}`.toLowerCase().includes(lq)) return false;
+        return true;
+      });
+      const sum = filteredDons.reduce((a, b) => a + (Number(b.amount) || 0), 0);
+      document.getElementById('ledgerSum').textContent = `الإجمالي: ${egp(sum)} (${filteredDons.length})`;
+      const donStatuses = ['تم التحصيل', 'جاري التأكيد', 'قيد المراجعة'];
+      document.getElementById('ledgerBody').innerHTML = filteredDons.length ? filteredDons.map(d => {
+        const st = d.status || 'تم التحصيل';
+        const linkedRes = d.child ? state.residents.find(r => r.name === d.child) : null;
+        return `
+        <tr class="hover:bg-slate-50 align-top">
+          <td class="py-3 px-3 whitespace-nowrap">
+            <div class="font-mono font-bold text-brandBlue-700">${esc(d.id)}</div>
+            <div class="text-[10px] text-slate-400 font-mono">${esc(d.date)}</div>
+          </td>
+          <td class="py-3 px-3">
+            <button data-open-person="${esc(d.donor)}" data-person-phone="${esc(d.phone || '')}" class="text-right group">
+              <div class="font-extrabold text-brandBlue-800 group-hover:underline">${esc(d.donor)}</div>
+              <div class="text-[11px] text-slate-500 font-mono">${esc(d.phone || '—')}</div>
+            </button>
+          </td>
+          <td class="py-3 px-3">
+            ${d.child
+              ? (linkedRes
+                  ? `<button data-open-pm="${esc(linkedRes.id)}" class="font-extrabold text-brandRed-600 hover:underline">${esc(d.child)}</button><div class="text-[10px] text-slate-400 font-mono">${esc(linkedRes.id)}</div>`
+                  : `<span class="font-bold text-brandRed-600">${esc(d.child)}</span>`)
+              : `<span class="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-600 text-[11px] font-bold">تبرع عام للدار</span>`}
+          </td>
+          <td class="py-3 px-3">
+            <div class="font-extrabold text-brandGreen-700">${egp(d.amount)}</div>
+            <div class="text-[11px] text-slate-600">${esc(d.program)}</div>
+            <div class="text-[10px] text-slate-400">${esc(d.method)}</div>
+          </td>
+          <td class="py-3 px-3 space-y-1">
+            <div>${donBadge(st)}</div>
+            <select data-don-status="${esc(d.id)}" class="block w-full max-w-[125px] px-2 py-0.5 rounded-lg border border-slate-200 bg-white text-[10px] font-bold text-slate-700">
+              ${donStatuses.map(s => `<option value="${s}" ${st === s ? 'selected' : ''}>${s}</option>`).join('')}
+            </select>
+          </td>
+          <td class="py-3 px-3 text-center"><button data-show-rc="${esc(d.id)}" class="px-2.5 py-1 rounded-lg bg-brandBlue-50 text-brandBlue-700 font-bold">إيصال</button></td>
+        </tr>`;
+      }).join('') : `<tr><td colspan="6" class="py-8 text-center text-slate-400">لا توجد تبرعات مطابقة للبحث</td></tr>`;
+    }
+
+    // ==================== RENDER CARE (REHAB & TRIPS) ====================
+    function renderCare() {
+      document.getElementById('rehabGrid').innerHTML = state.programs.map(p => {
+        const cnt = state.residents.filter(r => r.rehab === p.name).length;
+        return `
+          <div class="bento-card rounded-3xl p-5 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <span class="px-2.5 py-1 rounded-xl bg-brandBlue-50 text-brandBlue-700 text-[11px] font-extrabold">${cnt} أبناء</span>
+                <span class="text-[11px] text-brandGreen-700 font-bold">${esc(p.sched)}</span>
+              </div>
+              <h4 class="font-black text-base text-slate-900">${esc(p.name)}</h4>
+              <p class="text-xs text-slate-600 mt-1">${esc(p.desc)}</p>
+            </div>
+            <div class="pt-3 border-t border-slate-100 flex justify-between items-center text-xs">
+              <span class="text-slate-500">الأخصائي: <strong>${esc(p.spec)}</strong></span>
+              <button data-view-rehab="${esc(p.name)}" class="font-extrabold text-brandRed-600 hover:underline">المشاركون ←</button>
+            </div>
+          </div>`;
+      }).join('');
+
+      document.getElementById('cpanel-trips').innerHTML = state.trips.map(t => {
+        const names = (t.participants || []).map(id => state.residents.find(r => r.id === id)?.name).filter(Boolean);
+        return `
+          <div class="bento-card rounded-3xl p-5 space-y-3">
+            <div class="flex justify-between items-start gap-2">
+              <div>
+                <span class="text-xs font-mono text-brandGreen-700 font-bold">${esc(t.date)}</span>
+                <h4 class="font-black text-base text-brandBlue-800">${esc(t.title)}</h4>
+                <p class="text-xs text-slate-500">${esc(t.dest)} • المشرف: ${esc(t.sup)}</p>
+              </div>
+              <span class="px-3 py-1 rounded-xl bg-brandGreen-50 text-brandGreen-700 text-xs font-extrabold">${names.length} مشارك</span>
+            </div>
+            <div class="bg-slate-50 rounded-2xl p-3 text-xs space-y-1">
+              <p><strong>الراعي:</strong> ${esc(t.sponsor)} • <strong>التكلفة:</strong> ${egp(t.cost)}</p>
+              <p class="text-slate-600"><strong>المشاركون:</strong> ${names.length ? esc(names.join('، ')) : 'لم يُسجّل مشاركون بعد'}</p>
+            </div>
+            <div class="flex justify-between items-center pt-1">
+              <button data-manage-tp="${t.id}" class="px-4 py-2 rounded-xl bg-brandGreen-600 text-white text-xs font-bold">تسجيل الأبناء بالرحلة</button>
+              <button data-del-trip="${t.id}" class="text-xs font-bold text-brandRed-600">حذف</button>
+            </div>
+          </div>`;
+      }).join('') || `<div class="col-span-full bento-card rounded-2xl p-8 text-center text-xs text-slate-400">لا توجد رحلات بعد</div>`;
+    }
+
+    // ==================== RENDER DB ====================
+    function renderDB() {
+      const b = new Blob([JSON.stringify(state)]).size;
+      document.getElementById('dbEngine').textContent = dbEngine;
+      document.getElementById('dbCounts').textContent = `${state.residents.length} ابن • ${(state.donors || []).length} متبرع/كفيل • ${(state.sponsorshipRequests || []).length} طلب كفالة • ${state.donations.length} تبرع • ${state.trips.length} رحلة`;
+      document.getElementById('dbSize').textContent = b > 1048576 ? (b / 1048576).toFixed(2) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB';
+      document.getElementById('dbLastBk').textContent = lastBackup || 'لم تُحفظ بعد';
+    }
+
+    // ==================== PROFILE & RECEIPT ====================
+    function openProfile(id) {
+      const r = state.residents.find(x => x.id === id);
+      if (!r) return;
+      activeProfileId = id; activeProfileTab = 'info';
+      document.getElementById('pmAvatar').innerHTML = r.photo ? `<img src="${r.photo}" class="w-full h-full object-cover" />` : esc(ini(r.name));
+      document.getElementById('pmName').textContent = r.name;
+      document.getElementById('pmSub').textContent = `${r.id} • ${r.room || 'مؤسسة مشاركة الخير'}`;
+      renderProfileTab();
+      const m = document.getElementById('profileModal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+
+    function renderProfileTab() {
+      const r = state.residents.find(x => x.id === activeProfileId);
+      if (!r) return;
+      document.querySelectorAll('.profile-tab').forEach(b => b.classList.toggle('active', b.dataset.ptab === activeProfileTab));
+      const body = document.getElementById('pmBody');
+      if (activeProfileTab === 'info') {
+        body.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div class="p-3 rounded-xl bg-slate-50"><span class="text-slate-400 block">الاسم</span><strong class="text-sm">${esc(r.name)}</strong></div>
+          <div class="p-3 rounded-xl bg-slate-50"><span class="text-slate-400 block">الرقم القومي</span><strong class="font-mono">${esc(r.nid || '—')}</strong></div>
+          <div class="p-3 rounded-xl bg-slate-50"><span class="text-slate-400 block">العمر والنوع</span><strong>${r.age ? r.age + ' سنة' : '—'} (${esc(r.gender)})</strong></div>
+          <div class="p-3 rounded-xl bg-slate-50"><span class="text-slate-400 block">الغرفة وتاريخ الالتحاق</span><strong>${esc(r.room || '—')} • ${esc(r.joinDate || '—')}</strong></div>
+          <div class="p-3 rounded-xl bg-slate-50 sm:col-span-2"><span class="text-slate-400 block">الهوايات</span><strong>${esc(r.talents || '—')}</strong></div>
+        </div>`;
+      } else if (activeProfileTab === 'rehab') {
+        body.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div class="p-3 rounded-xl bg-slate-50"><span class="text-slate-400 block">نوع الاحتياج</span><strong>${esc(r.disability)}</strong></div>
+          <div class="p-3 rounded-xl bg-slate-50"><span class="text-slate-400 block">برنامج التأهيل</span><strong class="text-brandBlue-700">${esc(r.rehab)}</strong></div>
+          <div class="p-3 rounded-xl bg-slate-50"><span class="text-slate-400 block">الأخصائي المتابع</span><strong>${esc(r.doctor || '—')}</strong></div>
+          <div class="p-3 rounded-xl bg-slate-50"><span class="text-slate-400 block">فصيلة الدم</span><strong class="font-mono">${esc(r.blood)}</strong></div>
+          <div class="p-3 rounded-xl bg-slate-50 sm:col-span-2"><span class="text-slate-400 block">المتابعة الطبية والأدوية</span><strong>${esc(r.medical || '—')}</strong></div>
+        </div>`;
+      } else if (activeProfileTab === 'sponsor') {
+        body.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div class="p-3 rounded-xl bg-slate-50"><span class="text-slate-400 block">حالة الكفالة</span><div class="mt-1">${spBadge(r.sponsorStatus)}</div></div>
+          <div class="p-3 rounded-xl bg-slate-50"><span class="text-slate-400 block">الكفيل</span><strong>${esc(r.sponsorName || 'بانتظار كفيل')}</strong></div>
+          <div class="p-3 rounded-xl bg-slate-50"><span class="text-slate-400 block">الكفالة المستهدفة</span><strong class="text-brandRed-600">${egp(r.monthlyNeed)}</strong></div>
+          <div class="p-3 rounded-xl bg-slate-50"><span class="text-slate-400 block">التعليم / المدرسة</span><strong>${esc(r.school || '—')}</strong></div>
+          <div class="p-3 rounded-xl bg-slate-50 sm:col-span-2"><span class="text-slate-400 block">ملاحظات الأخصائي</span><strong>${esc(r.notes || '—')}</strong></div>
+        </div>`;
+      } else {
+        body.innerHTML = `<div class="max-w-sm mx-auto rounded-2xl overflow-hidden border-2 border-brandBlue-600 shadow-lg bg-white">
+          <div class="bg-brandBlue-800 text-white p-3.5 text-center"><p class="text-[11px] font-bold">مؤسسة مشاركة الخير — إشهار 998 (مدينة نصر)</p><h4 class="font-black text-sm">بطاقة تعريف ورعاية ابن</h4></div>
+          <div class="p-4 flex items-center gap-3.5">${avatar(r, 'w-16 h-16 text-lg')}<div class="text-xs space-y-1"><p class="font-black text-sm">${esc(r.name)}</p><p>الكود: <strong class="font-mono">${esc(r.id)}</strong> • دم: <strong class="font-mono">${esc(r.blood)}</strong></p><p>${esc(r.rehab)}</p></div></div>
+          <div class="px-4 py-2 bg-brandRed-50 text-brandRed-700 text-[11px] font-bold flex justify-between"><span>طوارئ الدار: 01044100013</span><span>${esc(r.room || 'مدينة نصر')}</span></div>
+        </div><div class="text-center mt-4"><button id="printPmCard" class="px-4 py-2 rounded-xl bg-brandBlue-700 text-white text-xs font-bold">طباعة البطاقة</button></div>`;
+        document.getElementById('printPmCard')?.addEventListener('click', () => window.print());
+      }
+    }
+
+    function showReceipt(d, isCert = false) {
+      document.getElementById('rcHeader').textContent = isCert ? 'شهادة كفالة — مؤسسة مشاركة الخير' : 'إيصال تبرع — مؤسسة مشاركة الخير';
+      document.getElementById('rcBody').innerHTML = `
+        <p class="text-xs font-extrabold text-brandRed-600">مؤسسة مشاركة الخير للأيتام ذوي الإعاقة والأعمال الخيرية — مدينة نصر</p>
+        <p class="text-[11px] text-slate-500">مشهرة بوزارة التضامن الاجتماعي برقم 998 • هاتف: 01044100013</p>
+        <h3 class="text-2xl font-black text-brandBlue-800">${isCert ? 'شهادة كفالة ابن' : 'إيصال تبرع رسمي'}</h3>
+        <div class="p-3.5 rounded-2xl bg-brandGreen-50 border border-brandGreen-100">
+          <p class="text-xs text-slate-600">تتقدم المؤسسة بخالص الشكر والتقدير إلى:</p>
+          <p class="text-lg font-black text-slate-900 mt-0.5">${esc(d.donor)}</p>
+          ${d.child ? `<p class="text-xs font-bold text-brandRed-600 mt-0.5">لصالح كفالة الابن: ${esc(d.child)}</p>` : ''}
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-xs">
+          <div class="p-2 rounded-xl bg-slate-50"><span class="text-slate-400 block">المبلغ</span><strong class="text-brandGreen-700">${egp(d.amount)}</strong></div>
+          <div class="p-2 rounded-xl bg-slate-50"><span class="text-slate-400 block">المسار</span><strong>${esc(d.program)}</strong></div>
+          <div class="p-2 rounded-xl bg-slate-50"><span class="text-slate-400 block">الإيصال</span><strong class="font-mono">${esc(d.id)}</strong></div>
+        </div>
+        <p class="text-[11px] text-slate-500">التاريخ: ${esc(d.date)} • ${esc(d.method)}</p>`;
+      const m = document.getElementById('receiptModal'); m.classList.remove('hidden'); m.classList.add('flex');
+    }
+
+    function setFormStep(s) {
+      formStep = s;
+      document.querySelectorAll('.fpanel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`fstep-${s}`).classList.remove('hidden');
+      document.querySelectorAll('.step-pill').forEach(b => {
+        const a = Number(b.dataset.fstep) === s;
+        b.classList.toggle('active', a); b.classList.toggle('bg-white', !a); b.classList.toggle('text-slate-700', !a);
+      });
+      document.getElementById('prevStepBtn').classList.toggle('hidden', s === 1);
+      document.getElementById('nextStepBtn').classList.toggle('hidden', s === 4);
+    }
+
+    function setPhoto(u) {
+      uploadedPhoto = u || '';
+      const img = document.getElementById('photoPreview'), ic = document.getElementById('photoIcon'), rm = document.getElementById('removePhotoBtn');
+      if (uploadedPhoto) { img.src = uploadedPhoto; img.classList.remove('hidden'); ic.classList.add('hidden'); rm.classList.remove('hidden'); }
+      else { img.src = ''; img.classList.add('hidden'); ic.classList.remove('hidden'); rm.classList.add('hidden'); }
+    }
+
+    function resetForm() {
+      document.getElementById('residentForm').reset();
+      document.getElementById('editResId').value = '';
+      document.getElementById('formTag').textContent = 'ملف جديد';
+      document.getElementById('formTitle').textContent = 'تسجيل بيانات ابن / ابنة في مؤسسة مشاركة الخير';
+      document.getElementById('saveBtnText').textContent = 'حفظ ملف الابن';
+      setPhoto(''); setFormStep(1);
+    }
+
+    function openEdit(id) {
+      const r = state.residents.find(x => x.id === id); if (!r) return;
+      document.getElementById('profileModal').classList.add('hidden');
+      switchView('register');
+      document.getElementById('editResId').value = r.id;
+      document.getElementById('formTag').textContent = `تعديل: ${r.id}`;
+      document.getElementById('formTitle').textContent = `تعديل ملف: ${r.name}`;
+      document.getElementById('saveBtnText').textContent = 'حفظ التعديلات';
+      document.getElementById('f_name').value = r.name || '';
+      document.getElementById('f_nid').value = r.nid || '';
+      document.getElementById('f_age').value = r.age || '';
+      document.getElementById('f_gender').value = r.gender || 'ذكر';
+      document.getElementById('f_room').value = r.room || '';
+      setPhoto(r.photo || '');
+      document.getElementById('f_disability').value = r.disability || 'إعاقة ذهنية بسيطة / متوسطة';
+      document.getElementById('f_rehab').value = r.rehab || 'تخاطب وتنمية مهارات';
+      document.getElementById('f_blood').value = r.blood || 'O+';
+      document.getElementById('f_doctor').value = r.doctor || '';
+      document.getElementById('f_medical').value = r.medical || '';
+      document.getElementById('f_sponsorStatus').value = r.sponsorStatus || 'يحتاج كفالة';
+      document.getElementById('f_sponsorName').value = r.sponsorName || '';
+      document.getElementById('f_monthlyNeed').value = r.monthlyNeed || 2000;
+      document.getElementById('f_school').value = r.school || '';
+      document.getElementById('f_talents').value = r.talents || '';
+      document.getElementById('f_joinDate').value = r.joinDate || '';
+      document.getElementById('f_notes').value = r.notes || '';
+      setFormStep(1);
+    }
+
+    // ==================== DONOR / SPONSOR PROFILE & FORM ====================
+    function openDonorProfile(id) {
+      const d = (state.donors || []).find(x => x.id === id);
+      if (!d) return;
+      activeDonorId = id; activeDonorTab = 'info';
+      document.getElementById('dpmAvatar').innerHTML = d.photo ? `<img src="${d.photo}" class="w-full h-full object-cover" />` : esc(ini(d.name));
+      document.getElementById('dpmName').textContent = d.name;
+      document.getElementById('dpmSub').textContent = `${d.id} • ${d.role || 'متبرع'} • ${d.status || ''}`;
+      renderDonorProfileTab();
+      const m = document.getElementById('donorProfileModal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+
+    function renderDonorProfileTab() {
+      const d = (state.donors || []).find(x => x.id === activeDonorId);
+      if (!d) return;
+      document.querySelectorAll('.dprofile-tab').forEach(b => {
+        const active = b.dataset.dptab === activeDonorTab;
+        b.classList.toggle('border-brandRed-500', active);
+        b.classList.toggle('text-brandRed-600', active);
+        b.classList.toggle('border-transparent', !active);
+      });
+      const body = document.getElementById('dpmBody');
+      if (activeDonorTab === 'info') {
+        body.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-2xl bg-slate-50"><span class="text-slate-400 block">الصفة</span><strong class="text-brandBlue-800">${esc(d.role || '—')}</strong></div>
+            <div class="p-3 rounded-2xl bg-slate-50"><span class="text-slate-400 block">حالة الملف</span><div class="mt-0.5">${donorStatusBadge(d.status)}</div></div>
+            <div class="p-3 rounded-2xl bg-slate-50"><span class="text-slate-400 block">رقم الموبايل</span><strong class="font-mono">${esc(d.phone || '—')}</strong></div>
+            <div class="p-3 rounded-2xl bg-slate-50"><span class="text-slate-400 block">الواتساب / بديل</span><strong class="font-mono">${esc(d.whatsapp || '—')}</strong></div>
+            <div class="p-3 rounded-2xl bg-slate-50"><span class="text-slate-400 block">الرقم القومي</span><strong class="font-mono">${esc(d.nid || '—')}</strong></div>
+            <div class="p-3 rounded-2xl bg-slate-50"><span class="text-slate-400 block">البريد الإلكتروني</span><strong class="font-mono">${esc(d.email || '—')}</strong></div>
+            <div class="p-3 rounded-2xl bg-slate-50"><span class="text-slate-400 block">الوظيفة</span><strong>${esc(d.job || '—')}</strong></div>
+            <div class="p-3 rounded-2xl bg-slate-50"><span class="text-slate-400 block">جهة العمل / الشركة</span><strong>${esc(d.workplace || '—')}</strong></div>
+            <div class="p-3 rounded-2xl bg-slate-50"><span class="text-slate-400 block">المحافظة / المنطقة</span><strong>${esc(d.city || '—')}</strong></div>
+            <div class="p-3 rounded-2xl bg-slate-50"><span class="text-slate-400 block">الحالة الاجتماعية / الصفة</span><strong>${esc(d.social || '—')}</strong></div>
+            <div class="p-3 rounded-2xl bg-slate-50 sm:col-span-2"><span class="text-slate-400 block">العنوان التفصيلي</span><strong>${esc(d.address || '—')}</strong></div>
+            <div class="p-3 rounded-2xl bg-slate-50"><span class="text-slate-400 block">تاريخ البداية</span><strong class="font-mono">${esc(d.joinDate || '—')}</strong></div>
+            <div class="p-3 rounded-2xl bg-slate-50"><span class="text-slate-400 block">الوسيلة المفضلة</span><strong>${esc(d.preferredMethod || '—')}</strong></div>
+            <div class="p-3 rounded-2xl bg-amber-50/70 sm:col-span-2"><span class="text-amber-700 font-bold block mb-0.5">ملاحظات التواصل والزيارات</span><p class="text-slate-700 leading-relaxed">${esc(d.notes || 'لا توجد ملاحظات مسجلة')}</p></div>
+          </div>`;
+      } else if (activeDonorTab === 'sponsorship') {
+        const linkedChild = state.residents.find(r => r.id === d.sponsoredChildId || (d.sponsoredChildName && r.name === d.sponsoredChildName));
+        const linkedReqs = (state.sponsorshipRequests || []).filter(q => q.applicantName === d.name || (d.phone && q.phone === d.phone));
+        body.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <div class="p-4 rounded-2xl bg-brandRed-50/60 border border-brandRed-100 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="text-[11px] font-bold text-brandRed-600 block">الطفل المكفول / المطلوب كفالته</span>
+                <p class="font-black text-base text-slate-900 mt-0.5">${esc(d.sponsoredChildName || 'تبرع عام للدار (غير محدد لطفل)')}</p>
+                ${linkedChild ? `<p class="text-[11px] text-slate-500 mt-0.5">${linkedChild.age ? linkedChild.age + ' سنة • ' : ''}${esc(linkedChild.rehab)} • ${esc(linkedChild.sponsorStatus)}</p>` : ''}
+              </div>
+              ${linkedChild ? `<button data-open-pm="${esc(linkedChild.id)}" class="px-3.5 py-2 rounded-xl bg-brandBlue-700 text-white font-bold">فتح ملف الطفل</button>` : ''}
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-2xl bg-brandGreen-50"><span class="text-slate-500 block">الالتزام الشهري</span><strong class="text-base text-brandGreen-700">${d.monthlyCommit ? egp(d.monthlyCommit) : 'تبرع حر'}</strong></div>
+              <div class="p-3.5 rounded-2xl bg-brandBlue-50"><span class="text-slate-500 block">وسيلة التحويل</span><strong class="text-brandBlue-800">${esc(d.preferredMethod || '—')}</strong></div>
+            </div>
+            <div>
+              <h5 class="font-extrabold text-brandBlue-800 mb-2">طلبات الكفالة المرتبطة (${linkedReqs.length})</h5>
+              ${linkedReqs.length ? linkedReqs.map(q => `
+                <div class="p-3 rounded-2xl border border-slate-200 mb-2 flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <p class="font-bold">${esc(q.id)} — لصالح: <span class="text-brandRed-600">${esc(q.childName)}</span></p>
+                    <p class="text-[11px] text-slate-500">${esc(q.sponsorshipType)} • ${egp(q.amount)} • ${esc(q.requestDate)}</p>
+                  </div>
+                  ${reqBadge(q.status)}
+                </div>
+              `).join('') : `<p class="text-slate-400">لا توجد طلبات كفالة مسجلة لهذا الملف</p>`}
+            </div>
+          </div>`;
+      } else {
+        const myDons = state.donations.filter(x => x.donor === d.name || (d.phone && d.phone !== '—' && x.phone === d.phone));
+        const total = myDons.reduce((a, b) => a + (Number(b.amount) || 0), 0);
+        body.innerHTML = `
+          <div class="space-y-3 text-xs">
+            <div class="p-4 rounded-2xl bg-brandGreen-50 flex items-center justify-between">
+              <span class="font-bold text-brandGreen-700">إجمالي تبرعاته المسجلة (${myDons.length} عملية)</span>
+              <strong class="text-base text-brandGreen-700">${egp(total)}</strong>
+            </div>
+            ${myDons.length ? myDons.map(x => `
+              <div class="p-3 rounded-2xl border border-slate-200 flex items-center justify-between gap-2">
+                <div>
+                  <p class="font-bold text-slate-900">${esc(x.program)} — <span class="text-brandGreen-700">${egp(x.amount)}</span></p>
+                  <p class="text-[11px] text-slate-500">${esc(x.id)} • ${esc(x.date)} • ${esc(x.method)}${x.child ? ' • لصالح: ' + esc(x.child) : ''}</p>
+                </div>
+                <button data-show-rc="${esc(x.id)}" class="px-2.5 py-1 rounded-lg bg-brandBlue-50 text-brandBlue-700 font-bold shrink-0">إيصال</button>
+              </div>
+            `).join('') : `<p class="text-center text-slate-400 py-6">لا توجد تبرعات مسجلة باسم هذا المتبرع بعد</p>`}
+          </div>`;
+      }
+    }
+
+    function setDonorPhoto(u) {
+      uploadedDonorPhoto = u || '';
+      const img = document.getElementById('dfPhotoPreview'), ic = document.getElementById('dfPhotoIcon'), rm = document.getElementById('dfRemovePhotoBtn');
+      if (uploadedDonorPhoto) { img.src = uploadedDonorPhoto; img.classList.remove('hidden'); ic.classList.add('hidden'); rm.classList.remove('hidden'); }
+      else { img.src = ''; img.classList.add('hidden'); ic.classList.remove('hidden'); rm.classList.add('hidden'); }
+    }
+
+    function populateDonorChildSelect(selectedId = '') {
+      const sel = document.getElementById('df_child');
+      sel.innerHTML = `<option value="">تبرع عام للدار (بدون طفل محدد)</option>` + state.residents.map(r => `<option value="${esc(r.id)}" ${r.id === selectedId ? 'selected' : ''}>${esc(r.name)} (${esc(r.id)})</option>`).join('');
+    }
+
+    function openDonorForm(id = '') {
+      document.getElementById('donorFullForm').reset();
+      const d = id ? (state.donors || []).find(x => x.id === id) : null;
+      document.getElementById('df_id').value = d ? d.id : '';
+      document.getElementById('donorFormTitle').textContent = d ? `تعديل ملف: ${d.name}` : 'إضافة ملف متبرع / كفيل جديد';
+      populateDonorChildSelect(d?.sponsoredChildId || '');
+      if (d) {
+        document.getElementById('df_name').value = d.name || '';
+        document.getElementById('df_role').value = d.role || 'كفيل دائم';
+        document.getElementById('df_status').value = d.status || 'نشط / منتظم';
+        document.getElementById('df_phone').value = d.phone || '';
+        document.getElementById('df_whatsapp').value = d.whatsapp || '';
+        document.getElementById('df_nid').value = d.nid || '';
+        document.getElementById('df_email').value = d.email || '';
+        document.getElementById('df_job').value = d.job || '';
+        document.getElementById('df_workplace').value = d.workplace || '';
+        document.getElementById('df_social').value = d.social || '';
+        document.getElementById('df_city').value = d.city || '';
+        document.getElementById('df_address').value = d.address || '';
+        document.getElementById('df_monthly').value = d.monthlyCommit || '';
+        document.getElementById('df_method').value = d.preferredMethod || 'إنستا باي (InstaPay)';
+        document.getElementById('df_joinDate').value = d.joinDate || '';
+        document.getElementById('df_notes').value = d.notes || '';
+        setDonorPhoto(d.photo || '');
+      } else {
+        document.getElementById('df_joinDate').value = new Date().toISOString().slice(0, 10);
+        setDonorPhoto('');
+      }
+      const m = document.getElementById('donorFormModal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+
+    function renderAll() {
+      document.getElementById('navResCount').textContent = state.residents.length;
+      if (currentView === 'home') renderHome();
+      if (currentView === 'residents') renderResidents();
+      if (currentView === 'donate') renderDonate();
+      if (currentView === 'care') renderCare();
+      if (currentView === 'database') renderDB();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      await loadState();
+
+      document.getElementById('brandHomeBtn').addEventListener('click', () => switchView('home'));
+      document.querySelectorAll('.top-pill, .bottom-nav-btn').forEach(b => b.addEventListener('click', () => {
+        if (b.dataset.view === 'register') resetForm();
+        switchView(b.dataset.view);
+      }));
+
+      document.getElementById('hdrDonateBtn').addEventListener('click', () => switchView('donate'));
+      document.getElementById('homeSponsorBtn').addEventListener('click', () => switchView('donate'));
+      document.getElementById('homeToSponsorBtn').addEventListener('click', () => switchView('donate'));
+      document.getElementById('hdrAddBtn').addEventListener('click', () => { resetForm(); switchView('register'); });
+      document.getElementById('homeRegisterBtn').addEventListener('click', () => { resetForm(); switchView('register'); });
+      document.getElementById('homeToTripsBtn').addEventListener('click', () => {
+        switchView('care');
+        document.querySelector('[data-ctab="trips"]').click();
+      });
+
+      // Resident tabs & filters
+      document.querySelectorAll('.rtab-btn').forEach(b => b.addEventListener('click', () => {
+        currentRTab = b.dataset.rtab;
+        document.querySelectorAll('.rtab-btn').forEach(x => x.classList.toggle('active', x.dataset.rtab === currentRTab));
+        document.querySelectorAll('.rpanel').forEach(p => p.classList.add('hidden'));
+        document.getElementById(`rpanel-${currentRTab}`).classList.remove('hidden');
+        document.getElementById('resFiltersBar').classList.toggle('hidden', currentRTab === 'lookup');
+        renderResidents();
+      }));
+      ['resSearch', 'resFilterSponsor', 'resFilterRehab', 'resFilterGender'].forEach(id => {
+        document.getElementById(id).addEventListener('input', renderResidents);
+        document.getElementById(id).addEventListener('change', renderResidents);
+      });
+      document.getElementById('quickLookupInput').addEventListener('input', renderQuickLookup);
+      document.getElementById('quickLookupClear').addEventListener('click', () => { document.getElementById('quickLookupInput').value = ''; renderQuickLookup(); });
+
+      // Form steps & submit
+      document.querySelectorAll('.step-pill').forEach(b => b.addEventListener('click', () => setFormStep(Number(b.dataset.fstep))));
+      document.getElementById('prevStepBtn').addEventListener('click', () => setFormStep(Math.max(1, formStep - 1)));
+      document.getElementById('nextStepBtn').addEventListener('click', () => setFormStep(Math.min(4, formStep + 1)));
+      document.getElementById('resetFormBtn').addEventListener('click', resetForm);
+      document.getElementById('photoInput').addEventListener('change', e => {
+        const f = e.target.files?.[0]; if (!f) return;
+        const r = new FileReader(); r.onload = async ev => setPhoto(await compressPhoto(ev.target.result)); r.readAsDataURL(f);
+      });
+      document.getElementById('removePhotoBtn').addEventListener('click', () => { document.getElementById('photoInput').value = ''; setPhoto(''); });
+      document.getElementById('residentForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const eid = document.getElementById('editResId').value;
+        const rec = {
+          id: eid || ('MK-' + Math.floor(100 + Math.random() * 900)),
+          name: document.getElementById('f_name').value.trim() || 'ابن غير مسمى',
+          nid: document.getElementById('f_nid').value.trim(),
+          age: Number(document.getElementById('f_age').value) || '',
+          gender: document.getElementById('f_gender').value,
+          room: document.getElementById('f_room').value.trim(),
+          photo: uploadedPhoto,
+          disability: document.getElementById('f_disability').value,
+          rehab: document.getElementById('f_rehab').value,
+          blood: document.getElementById('f_blood').value,
+          doctor: document.getElementById('f_doctor').value.trim(),
+          medical: document.getElementById('f_medical').value.trim(),
+          sponsorStatus: document.getElementById('f_sponsorStatus').value,
+          sponsorName: document.getElementById('f_sponsorName').value.trim(),
+          monthlyNeed: Number(document.getElementById('f_monthlyNeed').value) || 2000,
+          school: document.getElementById('f_school').value.trim(),
+          talents: document.getElementById('f_talents').value.trim(),
+          joinDate: document.getElementById('f_joinDate').value,
+          notes: document.getElementById('f_notes').value.trim()
+        };
+        if (eid) { const i = state.residents.findIndex(x => x.id === eid); if (i !== -1) state.residents[i] = rec; toast('تم تحديث ملف الابن'); }
+        else { state.residents.unshift(rec); toast('تم حفظ ملف الابن في قاعدة البيانات'); }
+        saveState(); resetForm(); switchView('residents');
+      });
+
+      // Donate tabs & submit
+      document.querySelectorAll('.dtab-btn').forEach(b => b.addEventListener('click', () => {
+        currentDTab = b.dataset.dtab;
+        document.querySelectorAll('.dtab-btn').forEach(x => x.classList.toggle('active', x.dataset.dtab === currentDTab));
+        document.querySelectorAll('.dpanel').forEach(p => p.classList.add('hidden'));
+        document.getElementById(`dpanel-${currentDTab}`).classList.remove('hidden');
+        renderDonate();
+      }));
+      document.querySelectorAll('.amt-btn').forEach(b => b.addEventListener('click', () => {
+        document.querySelectorAll('.amt-btn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active'); document.getElementById('d_amount').value = b.dataset.amt;
+      }));
+      ['donorSearch', 'donorFilterRole', 'donorFilterStatus', 'reqSearch', 'reqFilterStatus', 'ledgerSearch', 'ledgerFilterStatus'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) { el.addEventListener('input', renderDonate); el.addEventListener('change', renderDonate); }
+      });
+      document.getElementById('openNewReqBtn').addEventListener('click', () => {
+        const sel = document.getElementById('sp_child_select');
+        sel.innerHTML = state.residents.map(r => `<option value="${esc(r.id)}">${esc(r.name)} (${esc(r.id)} — ${esc(r.sponsorStatus)})</option>`).join('');
+        document.getElementById('spChildSelectWrap').classList.remove('hidden');
+        document.getElementById('sp_id').value = sel.value || '';
+        const first = state.residents[0];
+        document.getElementById('spChildLabel').textContent = first ? `اختيار طفل للكفالة (${first.name})` : 'اختيار طفل للكفالة';
+        document.getElementById('sp_amt').value = first?.monthlyNeed || 2000;
+        document.getElementById('sp_status').value = 'جاري المراجعة';
+        showM('sponsorModal');
+      });
+      document.getElementById('sp_child_select').addEventListener('change', e => {
+        const r = state.residents.find(x => x.id === e.target.value);
+        document.getElementById('sp_id').value = r ? r.id : '';
+        if (r) { document.getElementById('spChildLabel').textContent = r.name; document.getElementById('sp_amt').value = r.monthlyNeed || 2000; }
+      });
+      document.getElementById('donateForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const d = {
+          id: 'MK-D' + Math.floor(100 + Math.random() * 900),
+          donor: document.getElementById('d_name').value.trim() || 'فاعل خير',
+          phone: document.getElementById('d_phone').value.trim() || '—',
+          program: document.getElementById('d_program').value,
+          amount: Number(document.getElementById('d_amount').value) || 500,
+          method: document.getElementById('d_method').value,
+          date: new Date().toISOString().slice(0, 10),
+          child: '',
+          status: 'تم التحصيل'
+        };
+        state.donations.unshift(d); saveState(); renderAll(); toast('جزاكم الله خيراً — تم تسجيل التبرع'); showReceipt(d, false);
+        document.getElementById('donateForm').reset(); document.getElementById('d_amount').value = 500;
+      });
+
+      // Care tabs (Rehab / Trips)
+      document.querySelectorAll('.ctab-btn').forEach(b => b.addEventListener('click', () => {
+        currentCTab = b.dataset.ctab;
+        document.querySelectorAll('.ctab-btn').forEach(x => x.classList.toggle('active', x.dataset.ctab === currentCTab));
+        document.querySelectorAll('.cpanel').forEach(p => p.classList.add('hidden'));
+        document.getElementById(`cpanel-${currentCTab}`).classList.remove('hidden');
+        renderCare();
+      }));
+
+      // Modals controls
+      const hideM = id => { const m = document.getElementById(id); m.classList.add('hidden'); m.classList.remove('flex'); };
+      const showM = id => { const m = document.getElementById(id); m.classList.remove('hidden'); m.classList.add('flex'); };
+
+      document.getElementById('closePmBtn').addEventListener('click', () => hideM('profileModal'));
+      document.querySelectorAll('.profile-tab').forEach(b => b.addEventListener('click', () => { activeProfileTab = b.dataset.ptab; renderProfileTab(); }));
+      document.getElementById('pmEditBtn').addEventListener('click', () => { if (activeProfileId) openEdit(activeProfileId); });
+      document.getElementById('pmSponsorBtn').addEventListener('click', () => {
+        if (!activeProfileId) return;
+        const r = state.residents.find(x => x.id === activeProfileId); hideM('profileModal');
+        if (r) { document.getElementById('spChildSelectWrap').classList.add('hidden'); document.getElementById('sp_id').value = r.id; document.getElementById('spChildLabel').textContent = r.name; document.getElementById('sp_amt').value = r.monthlyNeed || 2000; showM('sponsorModal'); }
+      });
+      document.getElementById('pmDeleteBtn').addEventListener('click', () => { if (activeProfileId) { pendingDel = { t: 'res', id: activeProfileId }; hideM('profileModal'); showM('delModal'); } });
+
+      document.getElementById('closeSpBtn').addEventListener('click', () => hideM('sponsorModal'));
+      document.getElementById('sponsorForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const r = state.residents.find(x => x.id === document.getElementById('sp_id').value); if (!r) return;
+        const spName = document.getElementById('sp_name').value.trim() || 'فاعل خير';
+        const spNid = document.getElementById('sp_nid').value.trim();
+        const spPhone = document.getElementById('sp_phone').value.trim() || '—';
+        const spJob = document.getElementById('sp_job').value.trim();
+        const spWork = document.getElementById('sp_workplace').value.trim();
+        const spCity = document.getElementById('sp_city').value.trim();
+        const spAddr = document.getElementById('sp_address').value.trim();
+        const spType = document.getElementById('sp_type').value;
+        const spAmt = Number(document.getElementById('sp_amt').value) || 2000;
+        const spStatus = document.getElementById('sp_status').value;
+        const spNotes = document.getElementById('sp_notes').value.trim();
+        const today = new Date().toISOString().slice(0, 10);
+
+        if (!Array.isArray(state.sponsorshipRequests)) state.sponsorshipRequests = [];
+        if (!Array.isArray(state.donors)) state.donors = [];
+        state.sponsorshipRequests.unshift({
+          id: 'REQ-' + Math.floor(210 + Math.random() * 780),
+          applicantName: spName,
+          phone: spPhone,
+          city: spCity,
+          childId: r.id,
+          childName: r.name,
+          sponsorshipType: spType,
+          amount: spAmt,
+          requestDate: today,
+          status: spStatus,
+          notes: spNotes || (spStatus === 'تمت الموافقة والتفعيل' ? 'تم تفعيل الكفالة مباشرة' : 'طلب كفالة جديد قيد المراجعة')
+        });
+        const existingDonor = state.donors.find(x => x.name === spName || (spPhone !== '—' && x.phone === spPhone));
+        if (existingDonor) {
+          if (spNid) existingDonor.nid = spNid;
+          if (spJob) existingDonor.job = spJob;
+          if (spWork) existingDonor.workplace = spWork;
+          if (spCity) existingDonor.city = spCity;
+          if (spAddr) existingDonor.address = spAddr;
+          existingDonor.sponsoredChildId = r.id;
+          existingDonor.sponsoredChildName = r.name;
+          existingDonor.monthlyCommit = spAmt;
+          existingDonor.role = spStatus === 'تمت الموافقة والتفعيل' ? 'كفيل دائم' : 'متقدم لكفالة';
+          existingDonor.status = spStatus === 'تمت الموافقة والتفعيل' ? 'نشط / منتظم' : 'جاري المراجعة';
+        } else {
+          state.donors.unshift({
+            id: 'DN-' + Math.floor(315 + Math.random() * 680),
+            name: spName,
+            role: spStatus === 'تمت الموافقة والتفعيل' ? 'كفيل دائم' : 'متقدم لكفالة',
+            status: spStatus === 'تمت الموافقة والتفعيل' ? 'نشط / منتظم' : 'جاري المراجعة',
+            photo: '',
+            nid: spNid,
+            phone: spPhone,
+            whatsapp: spPhone,
+            email: '',
+            job: spJob,
+            workplace: spWork,
+            social: '',
+            city: spCity,
+            address: spAddr,
+            preferredMethod: 'إنستا باي (InstaPay)',
+            monthlyCommit: spAmt,
+            sponsoredChildId: r.id,
+            sponsoredChildName: r.name,
+            joinDate: today,
+            notes: spNotes
+          });
+        }
+
+        if (spStatus === 'تمت الموافقة والتفعيل') {
+          r.sponsorStatus = 'تم (مكفول بالكامل)';
+          r.sponsorName = spName;
+          const d = { id: 'MK-S' + Math.floor(100 + Math.random() * 900), donor: spName, phone: spPhone, program: spType, amount: spAmt, method: 'كفالة مباشرة', date: today, child: r.name, status: 'تم التحصيل' };
+          state.donations.unshift(d);
+          saveState(); document.getElementById('sponsorForm').reset(); hideM('sponsorModal'); renderAll();
+          toast('تم تفعيل الكفالة وإصدار الشهادة');
+          showReceipt(d, true);
+        } else {
+          if (!isFullSponsored(r.sponsorStatus)) {
+            r.sponsorStatus = 'جاري (قيد المراجعة)';
+            r.sponsorName = `طلب: ${spName}`;
+          }
+          saveState(); document.getElementById('sponsorForm').reset(); hideM('sponsorModal'); renderAll();
+          toast('تم تسجيل طلب الكفالة في جدول المراجعة');
+        }
+      });
+
+      document.getElementById('closeRcBtn').addEventListener('click', () => hideM('receiptModal'));
+      document.getElementById('printRcBtn').addEventListener('click', () => window.print());
+
+      document.getElementById('openAddProgBtn').addEventListener('click', () => showM('progModal'));
+      document.getElementById('closeProgBtn').addEventListener('click', () => hideM('progModal'));
+      document.getElementById('progForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('p_name').value.trim(); if (!name) return;
+        state.programs.push({ id: 'PR-' + Math.floor(100 + Math.random() * 900), name, spec: document.getElementById('p_spec').value.trim() || 'فريق التأهيل', sched: document.getElementById('p_sched').value.trim() || 'أسبوعياً', desc: document.getElementById('p_desc').value.trim() || 'برنامج رعاية وتأهيل.' });
+        saveState(); document.getElementById('progForm').reset(); hideM('progModal'); renderAll(); toast('تمت إضافة البرنامج');
+      });
+      document.getElementById('closeRehabMembers').addEventListener('click', () => document.getElementById('rehabMembersBox').classList.add('hidden'));
+
+      document.getElementById('openAddTripBtn').addEventListener('click', () => showM('tripModal'));
+      document.getElementById('closeTripBtn').addEventListener('click', () => hideM('tripModal'));
+      document.getElementById('tripForm').addEventListener('submit', e => {
+        e.preventDefault();
+        state.trips.unshift({ id: 'TR-' + Math.floor(100 + Math.random() * 900), title: document.getElementById('t_title').value.trim() || 'رحلة ترفيهية مجهزة', dest: document.getElementById('t_dest').value.trim() || 'القاهرة', date: document.getElementById('t_date').value || new Date().toISOString().slice(0, 10), sup: document.getElementById('t_sup').value.trim() || 'مشرفو الدار', sponsor: document.getElementById('t_sponsor').value.trim() || 'صندوق الدار', cost: Number(document.getElementById('t_cost').value) || 0, participants: [] });
+        saveState(); document.getElementById('tripForm').reset(); hideM('tripModal'); renderAll(); toast('تمت إضافة الرحلة');
+      });
+
+      document.getElementById('closeTpBtn').addEventListener('click', () => hideM('tpModal'));
+      document.getElementById('saveTpBtn').addEventListener('click', () => {
+        const t = state.trips.find(x => x.id === activeTripId); if (!t) return;
+        t.participants = [...document.querySelectorAll('.tp-cb:checked')].map(c => c.value);
+        saveState(); hideM('tpModal'); renderAll(); toast('تم حفظ قائمة المشاركين');
+      });
+
+      document.getElementById('cancelDelBtn').addEventListener('click', () => { pendingDel = null; hideM('delModal'); });
+      document.getElementById('confirmDelBtn').addEventListener('click', () => {
+        if (!pendingDel) return;
+        if (pendingDel.t === 'res') state.residents = state.residents.filter(x => x.id !== pendingDel.id);
+        if (pendingDel.t === 'trip') state.trips = state.trips.filter(x => x.id !== pendingDel.id);
+        if (pendingDel.t === 'req') state.sponsorshipRequests = (state.sponsorshipRequests || []).filter(x => x.id !== pendingDel.id);
+        if (pendingDel.t === 'donor') state.donors = (state.donors || []).filter(x => x.id !== pendingDel.id);
+        saveState(); pendingDel = null; hideM('delModal'); renderAll(); toast('تم الحذف');
+      });
+
+      // DB Backup & Restore
+      const backupFn = () => {
+        dlFile(`mosharakt_elkher_backup_${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify({ app: 'MosharaktElKher', state }, null, 2), 'application/json');
+        lastBackup = new Date().toLocaleString('ar-EG');
+        try { localStorage.setItem('mk_last_bk', lastBackup); } catch {}
+        if (idb) { try { idb.transaction(STORE_NAME, 'readwrite').objectStore(STORE_NAME).put({ k: 'bk', v: lastBackup }); } catch {} }
+        renderAll(); toast('تم حفظ نسخة قاعدة البيانات');
+      };
+      document.getElementById('dbBackupBtn').addEventListener('click', backupFn);
+      document.getElementById('dbJsonBtn').addEventListener('click', backupFn);
+      document.getElementById('dbCsvBtn').addEventListener('click', () => {
+        const h = ['الكود', 'الاسم', 'العمر', 'النوع', 'الاحتياج', 'التأهيل', 'الكفالة', 'الكفيل'];
+        const rows = state.residents.map(r => [r.id, r.name, r.age, r.gender, r.disability, r.rehab, r.sponsorStatus, r.sponsorName].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','));
+        dlFile(`mosharakt_elkher_residents_${new Date().toISOString().slice(0, 10)}.csv`, '\uFEFF' + [h.join(','), ...rows].join('\n'), 'text/csv;charset=utf-8;');
+        toast('تم تصدير Excel');
+      });
+      document.getElementById('dbRestoreFile').addEventListener('change', e => {
+        const f = e.target.files?.[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = ev => {
+          try {
+            const p = JSON.parse(ev.target.result); const inc = p.state || p;
+            if (Array.isArray(inc.residents)) { state = inc; saveState(); renderAll(); toast('تم استرجاع قاعدة البيانات بنجاح'); }
+          } catch { toast('ملف غير صالح'); }
+        };
+        r.readAsText(f); e.target.value = '';
+      });
+      document.getElementById('dbResetBtn').addEventListener('click', () => { state = JSON.parse(JSON.stringify(DEFAULT_STATE)); saveState(); renderAll(); toast('تمت استعادة البيانات الافتراضية'); });
+
+      // Delegated events
+      document.addEventListener('click', e => {
+        const pm = e.target.closest('[data-open-pm]'); if (pm) { openProfile(pm.dataset.openPm); return; }
+        const ed = e.target.closest('[data-edit-res]'); if (ed) { openEdit(ed.dataset.editRes); return; }
+        const dl = e.target.closest('[data-del-res]'); if (dl) { pendingDel = { t: 'res', id: dl.dataset.delRes }; showM('delModal'); return; }
+        const sp = e.target.closest('[data-open-sp]'); if (sp) {
+          const r = state.residents.find(x => x.id === sp.dataset.openSp);
+          if (r) { document.getElementById('spChildSelectWrap').classList.add('hidden'); document.getElementById('sp_id').value = r.id; document.getElementById('spChildLabel').textContent = r.name; document.getElementById('sp_amt').value = r.monthlyNeed || 2000; showM('sponsorModal'); }
+          return;
+        }
+        const dr = e.target.closest('[data-del-req]'); if (dr) { pendingDel = { t: 'req', id: dr.dataset.delReq }; showM('delModal'); return; }
+        const dpm = e.target.closest('[data-open-dpm]'); if (dpm) { openDonorProfile(dpm.dataset.openDpm); return; }
+        const per = e.target.closest('[data-open-person]');
+        if (per) {
+          const pname = (per.dataset.openPerson || '').trim();
+          const pphone = (per.dataset.personPhone || '').trim();
+          if (!Array.isArray(state.donors)) state.donors = [];
+          let found = state.donors.find(x => x.name === pname || (pphone && pphone !== '—' && x.phone === pphone) || (pname && x.name.includes(pname)));
+          if (!found && pname) {
+            found = { id: 'DN-' + Math.floor(315 + Math.random() * 680), name: pname, role: 'متبرع عام', status: 'نشط / منتظم', photo: '', nid: '', phone: pphone || '', whatsapp: pphone || '', email: '', job: '', workplace: '', social: '', city: '', address: '', preferredMethod: 'إنستا باي (InstaPay)', monthlyCommit: 0, sponsoredChildId: '', sponsoredChildName: '', joinDate: new Date().toISOString().slice(0, 10), notes: '' };
+            state.donors.unshift(found);
+            saveState();
+          }
+          if (found) openDonorProfile(found.id);
+          return;
+        }
+        const edon = e.target.closest('[data-edit-donor]'); if (edon) { openDonorForm(edon.dataset.editDonor); return; }
+        const ddon = e.target.closest('[data-del-donor]'); if (ddon) { pendingDel = { t: 'donor', id: ddon.dataset.delDonor }; showM('delModal'); return; }
+        const rc = e.target.closest('[data-show-rc]'); if (rc) {
+          const d = state.donations.find(x => x.id === rc.dataset.showRc); if (d) showReceipt(d, d.id.includes('-S')); return;
+        }
+        const vr = e.target.closest('[data-view-rehab]'); if (vr) {
+          const n = vr.dataset.viewRehab, m = state.residents.filter(r => r.rehab === n);
+          document.getElementById('rehabMembersTitle').textContent = `الأبناء في برنامج: ${n} (${m.length})`;
+          document.getElementById('rehabMembersList').innerHTML = m.map(r => `<div data-open-pm="${r.id}" class="p-3 rounded-2xl bg-slate-50 hover:bg-brandBlue-50 cursor-pointer flex items-center gap-2.5">${avatar(r, 'w-9 h-9 text-xs')}<div><p class="font-bold text-xs">${esc(r.name)}</p><p class="text-[10px] text-slate-500">${esc(r.disability)}</p></div></div>`).join('') || `<p class="text-xs text-slate-400">لا يوجد أبناء مسجلون حالياً</p>`;
+          document.getElementById('rehabMembersBox').classList.remove('hidden'); return;
+        }
+        const mt = e.target.closest('[data-manage-tp]'); if (mt) {
+          const t = state.trips.find(x => x.id === mt.dataset.manageTp); if (!t) return;
+          activeTripId = t.id; document.getElementById('tpTitle').textContent = t.title;
+          const set = new Set(t.participants || []);
+          document.getElementById('tpList').innerHTML = state.residents.map(r => `<label class="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 cursor-pointer"><div class="flex items-center gap-2.5"><input type="checkbox" value="${r.id}" ${set.has(r.id) ? 'checked' : ''} class="tp-cb w-4 h-4 accent-emerald-600" />${avatar(r, 'w-8 h-8 text-[10px]')}<div><p class="font-bold text-xs">${esc(r.name)}</p><p class="text-[10px] text-slate-500">${esc(r.disability)}</p></div></div></label>`).join('');
+          showM('tpModal'); return;
+        }
+        const dt = e.target.closest('[data-del-trip]'); if (dt) { pendingDel = { t: 'trip', id: dt.dataset.delTrip }; showM('delModal'); return; }
+      });
+
+      // Donor directory controls & modals
+      document.getElementById('donorViewCardsBtn').addEventListener('click', () => {
+        donorViewMode = 'cards';
+        document.getElementById('donorViewCardsBtn').className = 'px-2.5 py-1 rounded-lg bg-white text-brandBlue-800 shadow-xs text-[11px] font-bold';
+        document.getElementById('donorViewTableBtn').className = 'px-2.5 py-1 rounded-lg text-slate-600 text-[11px] font-bold';
+        renderDonate();
+      });
+      document.getElementById('donorViewTableBtn').addEventListener('click', () => {
+        donorViewMode = 'table';
+        document.getElementById('donorViewTableBtn').className = 'px-2.5 py-1 rounded-lg bg-white text-brandBlue-800 shadow-xs text-[11px] font-bold';
+        document.getElementById('donorViewCardsBtn').className = 'px-2.5 py-1 rounded-lg text-slate-600 text-[11px] font-bold';
+        renderDonate();
+      });
+      document.getElementById('openAddDonorBtn').addEventListener('click', () => openDonorForm(''));
+      document.getElementById('closeDonorFormBtn').addEventListener('click', () => hideM('donorFormModal'));
+      document.getElementById('cancelDonorFormBtn').addEventListener('click', () => hideM('donorFormModal'));
+      document.getElementById('closeDpmBtn').addEventListener('click', () => hideM('donorProfileModal'));
+      document.querySelectorAll('.dprofile-tab').forEach(b => b.addEventListener('click', () => { activeDonorTab = b.dataset.dptab; renderDonorProfileTab(); }));
+      document.getElementById('dpmEditBtn').addEventListener('click', () => { if (activeDonorId) { hideM('donorProfileModal'); openDonorForm(activeDonorId); } });
+      document.getElementById('dpmDeleteBtn').addEventListener('click', () => { if (activeDonorId) { pendingDel = { t: 'donor', id: activeDonorId }; hideM('donorProfileModal'); showM('delModal'); } });
+      document.getElementById('dfPhotoInput').addEventListener('change', e => {
+        const f = e.target.files?.[0]; if (!f) return;
+        const r = new FileReader(); r.onload = async ev => setDonorPhoto(await compressPhoto(ev.target.result)); r.readAsDataURL(f);
+      });
+      document.getElementById('dfRemovePhotoBtn').addEventListener('click', () => { document.getElementById('dfPhotoInput').value = ''; setDonorPhoto(''); });
+      document.getElementById('donorFullForm').addEventListener('submit', e => {
+        e.preventDefault();
+        if (!Array.isArray(state.donors)) state.donors = [];
+        const eid = document.getElementById('df_id').value;
+        const childId = document.getElementById('df_child').value;
+        const linkedChild = state.residents.find(r => r.id === childId);
+        const rec = {
+          id: eid || ('DN-' + Math.floor(315 + Math.random() * 680)),
+          name: document.getElementById('df_name').value.trim() || 'متبرع / فاعل خير',
+          role: document.getElementById('df_role').value,
+          status: document.getElementById('df_status').value,
+          photo: uploadedDonorPhoto,
+          nid: document.getElementById('df_nid').value.trim(),
+          phone: document.getElementById('df_phone').value.trim(),
+          whatsapp: document.getElementById('df_whatsapp').value.trim(),
+          email: document.getElementById('df_email').value.trim(),
+          job: document.getElementById('df_job').value.trim(),
+          workplace: document.getElementById('df_workplace').value.trim(),
+          social: document.getElementById('df_social').value.trim(),
+          city: document.getElementById('df_city').value.trim(),
+          address: document.getElementById('df_address').value.trim(),
+          preferredMethod: document.getElementById('df_method').value,
+          monthlyCommit: Number(document.getElementById('df_monthly').value) || 0,
+          sponsoredChildId: linkedChild ? linkedChild.id : '',
+          sponsoredChildName: linkedChild ? linkedChild.name : '',
+          joinDate: document.getElementById('df_joinDate').value,
+          notes: document.getElementById('df_notes').value.trim()
+        };
+        if (eid) {
+          const i = state.donors.findIndex(x => x.id === eid);
+          if (i !== -1) state.donors[i] = rec;
+          toast('تم تحديث بيانات المتبرع / الكفيل');
+        } else {
+          state.donors.unshift(rec);
+          toast('تم حفظ ملف المتبرع / الكفيل في قاعدة البيانات');
+        }
+        saveState(); hideM('donorFormModal'); renderAll();
+      });
+
+      // Inline status changes for sponsorship requests & donations
+      document.addEventListener('change', e => {
+        const rs = e.target.closest('[data-req-status]');
+        if (rs) {
+          const req = (state.sponsorshipRequests || []).find(x => x.id === rs.dataset.reqStatus);
+          if (!req) return;
+          req.status = rs.value;
+          const child = state.residents.find(r => r.id === req.childId || r.name === req.childName);
+          if (child) {
+            if (req.status === 'تمت الموافقة والتفعيل') {
+              child.sponsorStatus = 'تم (مكفول بالكامل)';
+              child.sponsorName = req.applicantName;
+            } else if (req.status === 'مرفوض / معتذر') {
+              if (!isFullSponsored(child.sponsorStatus)) { child.sponsorStatus = 'يحتاج كفالة'; child.sponsorName = ''; }
+            } else if (!isFullSponsored(child.sponsorStatus)) {
+              child.sponsorStatus = 'جاري (قيد المراجعة)';
+              child.sponsorName = `طلب: ${req.applicantName}`;
+            }
+          }
+          saveState(); renderAll(); toast(`تم تحديث حالة الطلب ${req.id} إلى: ${req.status}`);
+          return;
+        }
+        const ds = e.target.closest('[data-don-status]');
+        if (ds) {
+          const don = state.donations.find(x => x.id === ds.dataset.donStatus);
+          if (!don) return;
+          don.status = ds.value;
+          saveState(); renderAll(); toast(`تم تحديث حالة التبرع ${don.id} إلى: ${don.status}`);
+        }
+      });
+
+      // Ensure state is flushed immediately if app goes to background or closes
+      window.addEventListener('pagehide', saveState);
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveState(); });
+
+      renderAll();
+    });
+  </script>
+</body>
+</html>
